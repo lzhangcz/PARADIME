@@ -100,3 +100,20 @@ TEST_F(RingBufferTest, ClearEmptiesAFilledBuffer)
     paradime_octet_t value = 0U;
     EXPECT_EQ(paradime_ring_buffer_read(&buffer, &value), PARADIME_ERROR_EMPTY);
 }
+
+TEST(RingBufferContractDeathTest, InitWithNullPointersAsserts)
+{
+    paradime_octet_t storage[4] = {};
+    paradime_ring_buffer_t buffer = {};
+    EXPECT_DEATH(paradime_ring_buffer_init(nullptr, storage, 4U), "");
+    EXPECT_DEATH(paradime_ring_buffer_init(&buffer, nullptr, 4U), "");
+}
+
+TEST(RingBufferContractDeathTest, ReadIntoNullValueAsserts)
+{
+    paradime_octet_t storage[4] = {};
+    paradime_ring_buffer_t buffer = {};
+    ASSERT_EQ(paradime_ring_buffer_init(&buffer, storage, 4U), PARADIME_OK);
+    ASSERT_EQ(paradime_ring_buffer_write(&buffer, 0x55U), PARADIME_OK);
+    EXPECT_DEATH(paradime_ring_buffer_read(&buffer, nullptr), "");
+}
