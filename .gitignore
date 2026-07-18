@@ -1,0 +1,12 @@
+# Build output
+build/
+
+# Editor / tooling
+.cache/
+compile_commands.json
+.DS_Store
+
+# Python (hardware-in-the-loop tests, tools)
+__pycache__/
+.venv/
+*.egg-info/
