@@ -27,6 +27,7 @@ paradime_error_t paradime_ring_buffer_init(paradime_ring_buffer_t *me, paradime_
 size_t paradime_ring_buffer_count(const paradime_ring_buffer_t *me)
 {
     PARADIME_ASSERT(me != NULL);
+    PARADIME_ASSERT(me->storage_length >= 2U);
 
     size_t write_index = me->write_index;
     size_t read_index = me->read_index;
@@ -36,6 +37,7 @@ size_t paradime_ring_buffer_count(const paradime_ring_buffer_t *me)
 size_t paradime_ring_buffer_capacity(const paradime_ring_buffer_t *me)
 {
     PARADIME_ASSERT(me != NULL);
+    PARADIME_ASSERT(me->storage_length >= 2U);
 
     return me->storage_length - 1U;
 }

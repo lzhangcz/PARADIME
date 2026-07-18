@@ -17,13 +17,17 @@ extern "C" {
  * run without locking (e.g. interrupt + main loop) on targets where size_t
  * loads and stores are single accesses; only the producer writes
  * write_index and only the consumer writes read_index. Any other sharing
- * needs a critical section around calls.
+ * needs a critical section around calls. The data storage is accessed
+ * through a volatile-qualified pointer so that stores to the storage
+ * elements and the volatile index publish cannot be reordered by the
+ * compiler; this ordering guarantee is what makes the interrupt plus
+ * main-loop usage pattern above safe on single-core targets.
  */
 typedef struct {
-    paradime_octet_t *storage;   /* private */
-    size_t storage_length;       /* private */
-    volatile size_t read_index;  /* private */
-    volatile size_t write_index; /* private */
+    volatile paradime_octet_t *storage; /* private */
+    size_t storage_length;              /* private */
+    volatile size_t read_index;         /* private */
+    volatile size_t write_index;        /* private */
 } paradime_ring_buffer_t;
 
 /*

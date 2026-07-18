@@ -14,7 +14,8 @@ extern "C" {
  *
  * On most machines this is an 8-bit byte. On TI C2000 the smallest
  * addressable unit is 16 bits, so an octet occupies a 16-bit word there.
- * Values must always stay <= 0xFF. Core code never uses uint8_t.
+ * Values must always stay <= 0xFF. Core code never uses the fixed-width
+ * 8-bit type.
  */
 typedef uint_least8_t paradime_octet_t;
 
