@@ -6,6 +6,9 @@ build/
 compile_commands.json
 .DS_Store
 
+# Local working notes (never committed)
+.superpowers/
+
 # Python (hardware-in-the-loop tests, tools)
 __pycache__/
 .venv/

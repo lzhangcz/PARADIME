@@ -23,7 +23,6 @@ Requires CMake ≥ 3.25 and a C/C++ compiler.
 
 ## Design
 
-- [Framework design](docs/superpowers/specs/2026-07-18-paradime-framework-design.md)
 - [Coding conventions](docs/conventions.md)
 - [Toolchain setup](docs/toolchain.md)
 
