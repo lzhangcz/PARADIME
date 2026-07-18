@@ -1,0 +1,12 @@
+add_library(paradime_core STATIC src/assert.c)
+add_library(paradime::core ALIAS paradime_core)
+
+target_include_directories(paradime_core PUBLIC include)
+
+set_target_properties(
+    paradime_core
+    PROPERTIES C_STANDARD 99
+               C_STANDARD_REQUIRED ON
+               C_EXTENSIONS OFF)
+
+paradime_apply_warnings(paradime_core)

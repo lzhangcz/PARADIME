@@ -1,0 +1,47 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "PARADIME_BUILD_TESTS": "ON"
+            }
+        },
+        {
+            "name": "host-dev",
+            "displayName": "Host development (Debug)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "PARADIME_WARNINGS_AS_ERRORS": "OFF"
+            }
+        },
+        {
+            "name": "host-ci",
+            "displayName": "Host continuous integration",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "PARADIME_WARNINGS_AS_ERRORS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "host-dev", "configurePreset": "host-dev" },
+        { "name": "host-ci", "configurePreset": "host-ci" }
+    ],
+    "testPresets": [
+        {
+            "name": "host-dev",
+            "configurePreset": "host-dev",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "host-ci",
+            "configurePreset": "host-ci",
+            "output": { "outputOnFailure": true }
+        }
+    ]
+}
