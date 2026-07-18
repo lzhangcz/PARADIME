@@ -1,4 +1,4 @@
-add_library(paradime_core STATIC src/assert.c)
+add_library(paradime_core STATIC src/assert.c src/utility/ring_buffer.c)
 add_library(paradime::core ALIAS paradime_core)
 
 target_include_directories(paradime_core PUBLIC include)
