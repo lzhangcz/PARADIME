@@ -2,6 +2,11 @@
 
 #include "paradime/assert.h"
 
+static size_t next_index(const paradime_ring_buffer_t *me, size_t index)
+{
+    return ((index + 1U) == me->storage_length) ? 0U : (index + 1U);
+}
+
 paradime_error_t paradime_ring_buffer_init(paradime_ring_buffer_t *me, paradime_octet_t *storage,
                                            size_t storage_length)
 {
@@ -51,4 +56,32 @@ void paradime_ring_buffer_clear(paradime_ring_buffer_t *me)
 
     me->read_index = 0U;
     me->write_index = 0U;
+}
+
+paradime_error_t paradime_ring_buffer_write(paradime_ring_buffer_t *me, paradime_octet_t value)
+{
+    PARADIME_ASSERT(me != NULL);
+
+    size_t next_write_index = next_index(me, me->write_index);
+    if (next_write_index == me->read_index) {
+        return PARADIME_ERROR_FULL;
+    }
+
+    me->storage[me->write_index] = value;
+    me->write_index = next_write_index;
+    return PARADIME_OK;
+}
+
+paradime_error_t paradime_ring_buffer_read(paradime_ring_buffer_t *me, paradime_octet_t *value)
+{
+    PARADIME_ASSERT(me != NULL);
+    PARADIME_ASSERT(value != NULL);
+
+    if (me->read_index == me->write_index) {
+        return PARADIME_ERROR_EMPTY;
+    }
+
+    *value = me->storage[me->read_index];
+    me->read_index = next_index(me, me->read_index);
+    return PARADIME_OK;
 }
