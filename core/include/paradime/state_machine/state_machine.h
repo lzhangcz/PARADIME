@@ -14,7 +14,9 @@ extern "C" {
  * name for logging. The machine holds one shared context pointer that every
  * hook receives. Transitions run the current state's exit hook, then the
  * next state's entry hook; a transition to the current state re-runs both.
- * Calling transition from inside a run hook is safe and common.
+ * Calling transition from inside a run hook is safe and common. Do not
+ * call transition from inside an exit hook: the outer transition would
+ * overwrite the inner one's target without exiting it.
  */
 typedef struct {
     void (*entry)(void *context); /* may be NULL */

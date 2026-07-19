@@ -134,9 +134,20 @@ size_t flashWriteUnit(void *context)
     (void)context;
     return 8U;
 }
+uint32_t flashRegionBase(void *context)
+{
+    (void)context;
+    return 0x8000U;
+}
+size_t flashRegionLength(void *context)
+{
+    (void)context;
+    return 65536U;
+}
 
-const paradime_flash_operations_t kFlashOperations = {&flashErase, &flashWrite, &flashRead,
-                                                      &flashEraseUnit, &flashWriteUnit};
+const paradime_flash_operations_t kFlashOperations = {
+    &flashErase,     &flashWrite,      &flashRead,        &flashEraseUnit,
+    &flashWriteUnit, &flashRegionBase, &flashRegionLength};
 
 } // namespace
 
@@ -189,4 +200,6 @@ TEST(HardwareInterfaceTest, FlashDispatchesAndReportsGeometry)
     EXPECT_EQ(recorder.erased_address, 0x1000U);
     EXPECT_EQ(paradime_flash_erase_unit_octets(&flash), 2048U);
     EXPECT_EQ(paradime_flash_write_unit_octets(&flash), 8U);
+    EXPECT_EQ(paradime_flash_region_base_octets(&flash), 0x8000U);
+    EXPECT_EQ(paradime_flash_region_length_octets(&flash), 65536U);
 }

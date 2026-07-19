@@ -22,7 +22,10 @@ extern "C" {
  * hard rule on the F28P65x and is treated here as the portable contract
  * for every port. Misaligned addresses or lengths return
  * PARADIME_ERROR_INVALID_ARGUMENT; failures reported by the underlying
- * hardware return PARADIME_ERROR_INPUT_OUTPUT.
+ * hardware return PARADIME_ERROR_INPUT_OUTPUT. A flash instance describes
+ * one contiguous writable region (for example an application slot); the
+ * region queries return its base address and length in octets so callers
+ * can validate that data fits before erasing.
  */
 typedef struct {
     paradime_error_t (*erase)(void *context, uint32_t address, size_t length);
@@ -32,6 +35,8 @@ typedef struct {
                              size_t length);
     size_t (*erase_unit_octets)(void *context);
     size_t (*write_unit_octets)(void *context);
+    uint32_t (*region_base_octets)(void *context);
+    size_t (*region_length_octets)(void *context);
 } paradime_flash_operations_t;
 
 typedef struct {
@@ -80,6 +85,22 @@ static inline size_t paradime_flash_write_unit_octets(const paradime_flash_t *fl
     PARADIME_ASSERT(flash->operations != NULL);
 
     return flash->operations->write_unit_octets(flash->context);
+}
+
+static inline uint32_t paradime_flash_region_base_octets(const paradime_flash_t *flash)
+{
+    PARADIME_ASSERT(flash != NULL);
+    PARADIME_ASSERT(flash->operations != NULL);
+
+    return flash->operations->region_base_octets(flash->context);
+}
+
+static inline size_t paradime_flash_region_length_octets(const paradime_flash_t *flash)
+{
+    PARADIME_ASSERT(flash != NULL);
+    PARADIME_ASSERT(flash->operations != NULL);
+
+    return flash->operations->region_length_octets(flash->context);
 }
 
 #ifdef __cplusplus
