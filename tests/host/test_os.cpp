@@ -31,3 +31,9 @@ TEST(VoidMutexTest, SurvivesRepeatedLockUnlockCycles)
         EXPECT_EQ(paradime_mutex_unlock(&mutex), PARADIME_OK);
     }
 }
+
+TEST(VoidMutexContractDeathTest, LockingAnUninitializedMutexAsserts)
+{
+    paradime_mutex_t mutex = {};
+    EXPECT_DEATH(paradime_mutex_lock(&mutex), "");
+}

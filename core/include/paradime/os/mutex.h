@@ -1,6 +1,9 @@
 #ifndef PARADIME_OS_MUTEX_H
 #define PARADIME_OS_MUTEX_H
 
+#include <stddef.h>
+
+#include "paradime/assert.h"
 #include "paradime/error.h"
 
 #ifdef __cplusplus
@@ -23,11 +26,17 @@ typedef struct {
 
 static inline paradime_error_t paradime_mutex_lock(paradime_mutex_t *mutex)
 {
+    PARADIME_ASSERT(mutex != NULL);
+    PARADIME_ASSERT(mutex->operations != NULL);
+
     return mutex->operations->lock(mutex->context);
 }
 
 static inline paradime_error_t paradime_mutex_unlock(paradime_mutex_t *mutex)
 {
+    PARADIME_ASSERT(mutex != NULL);
+    PARADIME_ASSERT(mutex->operations != NULL);
+
     return mutex->operations->unlock(mutex->context);
 }
 
