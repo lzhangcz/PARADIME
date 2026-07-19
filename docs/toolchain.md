@@ -15,14 +15,18 @@ machine right now: the portable core and the host GoogleTest suite.
 - **A C/C++ compiler** — AppleClang on macOS, or clang or gcc on Linux.
 - **clang-format 18 or newer** — enforces the formatting rules in
   [conventions.md](conventions.md).
+- **gcovr** — coverage reporting; enforces the ≥ 90 % line-coverage gate on
+  `core/`.
 
 macOS:
 
-    brew install cmake clang-format
+    brew install cmake clang-format gcovr
 
 Debian/Ubuntu:
 
     sudo apt-get install cmake clang-format-18 build-essential
+
+The Debian `gcovr` apt package is often stale; prefer `pipx install gcovr`.
 
 ## Cross toolchains (needed for later milestones)
 
