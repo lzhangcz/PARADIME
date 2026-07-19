@@ -13,10 +13,19 @@ option(PARADIME_BUILD_TESTS "Build host unit tests" OFF)
 add_subdirectory(core)
 
 option(PARADIME_BUILD_EXAMPLES "Build example applications" OFF)
+set(PARADIME_PLATFORM
+    "host"
+    CACHE STRING "Platform whose port and examples are built (host or stm32g4)")
 
 if(PARADIME_BUILD_EXAMPLES)
-    add_subdirectory(ports/posix)
-    add_subdirectory(examples/posix/monitor_demo)
+    if(PARADIME_PLATFORM STREQUAL "host")
+        add_subdirectory(ports/posix)
+        add_subdirectory(examples/posix/monitor_demo)
+    elseif(PARADIME_PLATFORM STREQUAL "stm32g4")
+        # port and examples land in the following tasks
+    else()
+        message(FATAL_ERROR "Unknown PARADIME_PLATFORM: ${PARADIME_PLATFORM}")
+    endif()
 endif()
 
 if(PARADIME_BUILD_TESTS)
