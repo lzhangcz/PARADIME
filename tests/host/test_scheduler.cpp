@@ -64,6 +64,15 @@ TEST_F(SchedulerTest, RejectsPeriodBeyondHalfTheCounterRange)
               PARADIME_OK);
 }
 
+TEST(SchedulerInitTest, RejectsZeroSlotCount)
+{
+    FakeTick tick;
+    paradime_scheduler_slot_t slots[1] = {};
+    paradime_scheduler_t scheduler = {};
+    EXPECT_EQ(paradime_scheduler_init(&scheduler, tick.interface(), slots, 0U),
+              PARADIME_ERROR_INVALID_ARGUMENT);
+}
+
 TEST_F(SchedulerTest, ReturnsFullWhenEverySlotIsTaken)
 {
     ASSERT_EQ(paradime_scheduler_add(&scheduler, counterRunnable(&counter), 10U), PARADIME_OK);
