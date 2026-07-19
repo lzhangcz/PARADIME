@@ -30,3 +30,41 @@ jobs:
         run: cmake --build --preset host-ci
       - name: Test
         run: ctest --preset host-ci
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gcovr
+        run: pipx install gcovr
+      - name: Configure
+        run: cmake --preset host-coverage
+      - name: Build
+        run: cmake --build --preset host-coverage
+      - name: Test
+        run: ctest --preset host-coverage
+      - name: Enforce the coverage gate
+        run: >
+          gcovr --root . --filter 'core/' --fail-under-line 90
+          --print-summary build/host-coverage
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install analyzers
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy cppcheck
+      - name: Run clang-tidy via the static-analysis preset
+        run: |
+          cmake --preset static-analysis
+          cmake --build --preset static-analysis
+      - name: Run cppcheck
+        run: >
+          cppcheck --std=c99 --enable=warning,performance,portability
+          --error-exitcode=1 --inline-suppr -I core/include core/src
+      - name: Ban the fixed-width 8-bit type in core
+        run: |
+          if grep -rn "uint8_t" core/; then
+            echo "core/ must not use the fixed-width 8-bit type; use paradime_octet_t"
+            exit 1
+          fi
