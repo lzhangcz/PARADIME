@@ -73,6 +73,7 @@ review otherwise.
 - `PARADIME_ASSERT_ENABLED=0` compiles all asserts out;
   `PARADIME_ASSERT_FILENAMES=0` keeps asserts but drops file-path strings
   (flash cost).
+- The declaration carries `PARADIME_NORETURN`: any override must never return — terminate, spin, or reset instead. An override that returns is undefined behavior, because the compiler is allowed to remove everything after a failed assertion.
 
 ## Portability (the C2000 rules)
 

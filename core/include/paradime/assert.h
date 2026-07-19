@@ -7,11 +7,12 @@ extern "C" {
 
 /*
  * Compiler hint that paradime_assert_fail never returns control to its
- * caller: the default implementation aborts, and an application override is
- * expected to terminate or reset rather than return. Without this, static
- * analysis has no way to know that code past a failed PARADIME_ASSERT is
- * unreachable, and reports false-positive null-dereference findings on the
- * arguments the assert just checked.
+ * caller: the default implementation aborts, and an application override must
+ * never return — terminate, spin, or reset instead. Returning from an
+ * override is undefined behavior because the declaration is annotated as
+ * never returning. Without this, static analysis has no way to know that code
+ * past a failed PARADIME_ASSERT is unreachable, and reports false-positive
+ * null-dereference findings on the arguments the assert just checked.
  */
 #if defined(__GNUC__) || defined(__clang__)
 #define PARADIME_NORETURN __attribute__((noreturn))
