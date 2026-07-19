@@ -29,7 +29,7 @@ paradime_error_t paradime_scheduler_add(paradime_scheduler_t *me, paradime_runna
     PARADIME_ASSERT(me != NULL);
     PARADIME_ASSERT(runnable.run != NULL);
 
-    if (period_ticks == 0U) {
+    if ((period_ticks == 0U) || (period_ticks > 0x7FFFFFFFU)) {
         return PARADIME_ERROR_INVALID_ARGUMENT;
     }
 

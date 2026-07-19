@@ -56,6 +56,14 @@ TEST_F(SchedulerTest, RejectsZeroPeriod)
               PARADIME_ERROR_INVALID_ARGUMENT);
 }
 
+TEST_F(SchedulerTest, RejectsPeriodBeyondHalfTheCounterRange)
+{
+    EXPECT_EQ(paradime_scheduler_add(&scheduler, counterRunnable(&counter), 0x80000000U),
+              PARADIME_ERROR_INVALID_ARGUMENT);
+    EXPECT_EQ(paradime_scheduler_add(&scheduler, counterRunnable(&counter), 0x7FFFFFFFU),
+              PARADIME_OK);
+}
+
 TEST_F(SchedulerTest, ReturnsFullWhenEverySlotIsTaken)
 {
     ASSERT_EQ(paradime_scheduler_add(&scheduler, counterRunnable(&counter), 10U), PARADIME_OK);

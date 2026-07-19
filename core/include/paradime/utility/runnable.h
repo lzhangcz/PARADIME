@@ -12,6 +12,9 @@ extern "C" {
  * The single-method interface for anything the framework can execute:
  * a context pointer and a function that receives it. Modules that want to
  * be schedulable expose a paradime_runnable_t.
+ *
+ * Whatever context points to must stay alive for as long as anything may
+ * still run the runnable — the struct holds the pointer, not a copy.
  */
 typedef struct {
     void *context;

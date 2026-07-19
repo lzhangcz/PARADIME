@@ -17,6 +17,10 @@ extern "C" {
  * possible; each due task runs at most once per call, so tasks missed while
  * the loop was busy catch up over consecutive calls instead of bursting.
  *
+ * A period must be between 1 and 0x7FFFFFFF ticks — half the counter
+ * range — so the wrap-safe due check stays exact; larger values are
+ * rejected as invalid arguments.
+ *
  * Single-context use only; not interrupt-safe.
  */
 typedef struct {

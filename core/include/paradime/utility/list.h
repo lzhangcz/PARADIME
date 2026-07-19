@@ -19,6 +19,9 @@ extern "C" {
  *
  * Concurrency: not interrupt-safe. Guard lists shared with interrupt
  * handlers using the critical section (paradime/os/critical_section.h).
+ *
+ * Always pass a node to the same list it was inserted into; the functions
+ * cannot detect a node paired with the wrong list.
  */
 typedef struct paradime_list_node {
     struct paradime_list_node *next;     /* private */
