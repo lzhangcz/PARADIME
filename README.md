@@ -10,8 +10,12 @@ C2000 (where `char` is 16 bits — the ultimate portability test).
 
 ## Status
 
-Early development. Working today: the portable core skeleton and the ring
-buffer module, built and tested on the host.
+Early development. Working today, built and tested on the host: the portable
+core skeleton, ring buffer, intrusive list, CRC-16/CCITT and CRC-32, tick
+interface with rollover-safe software timers, a cooperative scheduler, and
+the operating-system seams (critical section, mutex). Continuous integration
+enforces formatting, static analysis, and a ninety percent line-coverage
+gate on the core.
 
 ## Quick start (host)
 
