@@ -23,6 +23,15 @@ typedef uint_least8_t paradime_octet_t;
 #define PARADIME_ARRAY_LENGTH(array) (sizeof(array) / sizeof((array)[0]))
 
 /*
+ * Recover a pointer to the enclosing structure from a pointer to one of its
+ * members. Used with intrusive containers: the container stores
+ * paradime_list_node_t members, and this macro maps a node back to the
+ * structure that embeds it.
+ */
+#define PARADIME_CONTAINER_OF(pointer, type, member)                                               \
+    ((type *)(void *)((char *)(void *)(pointer) - offsetof(type, member)))
+
+/*
  * Compile-time assertion usable in C99 (shim for C11 _Static_assert).
  * Fails compilation with a negative array size when the condition is false.
  */
