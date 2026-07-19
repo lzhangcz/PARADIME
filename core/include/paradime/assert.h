@@ -6,12 +6,26 @@ extern "C" {
 #endif
 
 /*
+ * Compiler hint that paradime_assert_fail never returns control to its
+ * caller: the default implementation aborts, and an application override is
+ * expected to terminate or reset rather than return. Without this, static
+ * analysis has no way to know that code past a failed PARADIME_ASSERT is
+ * unreachable, and reports false-positive null-dereference findings on the
+ * arguments the assert just checked.
+ */
+#if defined(__GNUC__) || defined(__clang__)
+#define PARADIME_NORETURN __attribute__((noreturn))
+#else
+#define PARADIME_NORETURN
+#endif
+
+/*
  * Called when a PARADIME_ASSERT condition fails. The library ships a default
  * implementation that calls abort(). An application overrides it by defining
  * its own paradime_assert_fail: the linker prefers application objects over
  * static-library members, so the default is simply never pulled in.
  */
-void paradime_assert_fail(const char *file, int line);
+void paradime_assert_fail(const char *file, int line) PARADIME_NORETURN;
 
 /* Set to 0 to compile all asserts out. */
 #ifndef PARADIME_ASSERT_ENABLED

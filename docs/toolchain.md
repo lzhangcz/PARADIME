@@ -17,14 +17,22 @@ machine right now: the portable core and the host GoogleTest suite.
   [conventions.md](conventions.md).
 - **gcovr** — coverage reporting; enforces the ≥ 90 % line-coverage gate on
   `core/`.
+- **clang-tidy** — static analysis; runs during compilation under the
+  `static-analysis` preset.
+- **cppcheck** — a second static analyzer with portability checks for
+  embedded C.
 
 macOS:
 
-    brew install cmake clang-format gcovr
+    brew install cmake clang-format gcovr llvm cppcheck
+
+clang-tidy lives in `$(brew --prefix llvm)/bin` (Homebrew's LLVM is
+keg-only, so it is not linked onto `PATH`); pass it explicitly, e.g.
+`cmake --preset static-analysis -DCMAKE_C_CLANG_TIDY=$(brew --prefix llvm)/bin/clang-tidy`.
 
 Debian/Ubuntu:
 
-    sudo apt-get install cmake clang-format-18 build-essential
+    sudo apt-get install cmake clang-format-18 build-essential clang-tidy cppcheck
 
 The Debian `gcovr` apt package is often stale; prefer `pipx install gcovr`.
 
