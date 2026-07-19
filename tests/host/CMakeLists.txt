@@ -7,7 +7,7 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(paradime_host_tests test_foundation.cpp test_ring_buffer.cpp test_list.cpp test_crc.cpp test_timer.cpp test_scheduler.cpp test_os.cpp test_monitoring.cpp test_state_machine.cpp test_cobs.cpp)
+add_executable(paradime_host_tests test_foundation.cpp test_ring_buffer.cpp test_list.cpp test_crc.cpp test_timer.cpp test_scheduler.cpp test_os.cpp test_monitoring.cpp test_state_machine.cpp test_cobs.cpp test_frame.cpp)
 
 target_link_libraries(paradime_host_tests PRIVATE paradime::core GTest::gtest_main)
 
