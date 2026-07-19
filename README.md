@@ -11,11 +11,11 @@ C2000 (where `char` is 16 bits — the ultimate portability test).
 ## Status
 
 Early development. Working today, built and tested on the host: the portable
-core skeleton, ring buffer, intrusive list, CRC-16/CCITT and CRC-32, tick
-interface with rollover-safe software timers, a cooperative scheduler, and
-the operating-system seams (critical section, mutex). Continuous integration
-enforces formatting, static analysis, and a ninety percent line-coverage
-gate on the core.
+core (ring buffer, intrusive list, CRC, timers, scheduler, operating-system
+seams), monitoring checks with trip timing, a flat state machine, a
+CRC-validated framed transport, the frozen hardware-interface headers, and
+a posix port running a monitor demo. Continuous integration enforces
+formatting, static analysis, and a ninety percent line-coverage gate.
 
 ## Quick start (host)
 
@@ -27,6 +27,7 @@ Requires CMake ≥ 3.25 and a C/C++ compiler.
 
 ## Design
 
+- [Architecture](docs/architecture.md)
 - [Coding conventions](docs/conventions.md)
 - [Toolchain setup](docs/toolchain.md)
 
