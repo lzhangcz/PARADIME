@@ -12,6 +12,13 @@ option(PARADIME_BUILD_TESTS "Build host unit tests" OFF)
 
 add_subdirectory(core)
 
+option(PARADIME_BUILD_EXAMPLES "Build example applications" OFF)
+
+if(PARADIME_BUILD_EXAMPLES)
+    add_subdirectory(ports/posix)
+    add_subdirectory(examples/posix/monitor_demo)
+endif()
+
 if(PARADIME_BUILD_TESTS)
     enable_language(CXX)
     enable_testing()
