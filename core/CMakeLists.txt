@@ -1,4 +1,4 @@
-add_library(paradime_core STATIC src/assert.c src/os/critical_section.c src/os/mutex_void.c src/utility/crc.c src/utility/list.c src/utility/ring_buffer.c src/utility/timer.c src/utility/scheduler.c)
+add_library(paradime_core STATIC src/assert.c src/os/critical_section.c src/os/mutex_void.c src/monitoring/check_timing.c src/monitoring/max_check.c src/utility/crc.c src/utility/list.c src/utility/ring_buffer.c src/utility/timer.c src/utility/scheduler.c)
 add_library(paradime::core ALIAS paradime_core)
 
 target_include_directories(paradime_core PUBLIC include)
