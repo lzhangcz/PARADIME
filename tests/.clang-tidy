@@ -1,0 +1,10 @@
+---
+# Tests are C++ and follow GoogleTest naming (CamelCase fixtures, camelCase
+# helpers); the C core's identifier-naming rules do not apply here. The build
+# only runs clang-tidy on the C core; this file keeps editors from flagging
+# test code against the root configuration.
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  -bugprone-easily-swappable-parameters
+WarningsAsErrors: ''
