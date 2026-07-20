@@ -49,6 +49,10 @@ paradime_error_t paradime_stm32g4_gpio_init_output(paradime_stm32g4_gpio_t *me,
      * clock that is needed keeps the port honest about what it touches. */
     if (port_base == STM32G4_GPIOA_BASE) {
         STM32G4_RCC_AHB2ENR |= STM32G4_RCC_AHB2ENR_GPIOAEN;
+        /* Read the enable register back: the reference manual requires a
+         * delay after enabling a peripheral clock before touching the
+         * peripheral, and the read-back provides it. */
+        (void)STM32G4_RCC_AHB2ENR;
     } else {
         return PARADIME_ERROR_NOT_SUPPORTED;
     }

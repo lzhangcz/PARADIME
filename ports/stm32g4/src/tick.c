@@ -4,6 +4,11 @@
 
 #include "registers.h"
 
+/*
+ * Written only by the SysTick handler, read by anyone: an aligned 32-bit
+ * access is a single load or store on this processor, so no locking is
+ * needed around it.
+ */
 static volatile uint32_t tick_count;
 
 void paradime_stm32g4_systick_handler(void);
