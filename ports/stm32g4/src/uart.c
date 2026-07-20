@@ -52,8 +52,14 @@ paradime_error_t paradime_stm32g4_uart_init_lpuart1(paradime_uart_t *uart, uint3
 {
     PARADIME_ASSERT(uart != NULL);
 
-    if ((baud == 0U) || (STM32G4_RESET_CLOCK_HERTZ < (3U * baud))) {
+    if ((baud == 0U) || (((uint64_t)3U * baud) > STM32G4_RESET_CLOCK_HERTZ)) {
         return PARADIME_ERROR_INVALID_ARGUMENT;
+    }
+
+    /* The low-power peripheral's baud register scales the clock by 256. */
+    uint64_t baud_register = ((uint64_t)STM32G4_RESET_CLOCK_HERTZ * 256U + (baud / 2U)) / baud;
+    if (baud_register > 0xFFFFFULL) {
+        return PARADIME_ERROR_INVALID_ARGUMENT; /* slower than the register can express */
     }
 
     STM32G4_RCC_AHB2ENR |= STM32G4_RCC_AHB2ENR_GPIOAEN;
@@ -75,8 +81,6 @@ paradime_error_t paradime_stm32g4_uart_init_lpuart1(paradime_uart_t *uart, uint3
     alternate |= (12UL << (2U * 4U)) | (12UL << (3U * 4U));
     STM32G4_GPIO_AFRL(STM32G4_GPIOA_BASE) = alternate;
 
-    /* The low-power peripheral's baud register scales the clock by 256. */
-    uint64_t baud_register = ((uint64_t)STM32G4_RESET_CLOCK_HERTZ * 256U + (baud / 2U)) / baud;
     STM32G4_LPUART1_BRR = (uint32_t)baud_register;
 
     STM32G4_LPUART1_CR1 = STM32G4_LPUART_CR1_UE | STM32G4_LPUART_CR1_TE | STM32G4_LPUART_CR1_RE;
