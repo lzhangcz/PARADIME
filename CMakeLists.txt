@@ -22,6 +22,13 @@ if(PARADIME_BUILD_EXAMPLES)
         add_subdirectory(ports/posix)
         add_subdirectory(examples/posix/monitor_demo)
     elseif(PARADIME_PLATFORM STREQUAL "stm32g4")
+        # Enabled here, in the scope shared by ports/stm32g4 and the example
+        # directories below, so CMake's ASM rule variables are visible when
+        # each firmware executable (a sibling directory) compiles
+        # critical_section.S directly. Enabling it only inside
+        # ports/stm32g4/CMakeLists.txt would leave it invisible to those
+        # sibling directories.
+        enable_language(ASM)
         add_subdirectory(ports/stm32g4)
         add_subdirectory(examples/nucleo_g474re/blinky)
         add_subdirectory(examples/nucleo_g474re/uart_echo)

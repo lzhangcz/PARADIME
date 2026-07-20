@@ -49,6 +49,10 @@
 #define STM32G4_SYSTICK_CSR_TICKINT   (1UL << 1)
 #define STM32G4_SYSTICK_CSR_CLKSOURCE (1UL << 2)
 
+/* Coprocessor access control (Armv7-M system control block) */
+#define STM32G4_CPACR                       STM32G4_REGISTER(0xE000ED88U)
+#define STM32G4_CPACR_FULL_ACCESS_CP10_CP11 (0xFUL << 20)
+
 /* System clock at reset: the 16 MHz internal high-speed oscillator. */
 #define STM32G4_RESET_CLOCK_HERTZ 16000000U
 

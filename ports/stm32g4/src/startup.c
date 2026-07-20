@@ -9,6 +9,8 @@
  */
 #include <stdint.h>
 
+#include "registers.h"
+
 extern uint32_t _estack;
 extern uint32_t _sidata;
 extern uint32_t _sdata;
@@ -44,10 +46,19 @@ __attribute__((section(".vector_table"), used)) static void (*const vector_table
     0,                                 /* reserved */
     &default_handler,                  /* pendable service call */
     &paradime_stm32g4_systick_handler, /* system tick */
+    /* External interrupt vectors are appended here as peripherals need them. */
 };
 
 void paradime_stm32g4_reset_handler(void)
 {
+    /* Grant full access to the floating-point coprocessor before any code
+     * that might use it runs: the build uses the hard-float convention, and
+     * a floating-point instruction with the coprocessor disabled locks the
+     * processor in a fault loop. */
+    STM32G4_CPACR |= STM32G4_CPACR_FULL_ACCESS_CP10_CP11;
+    __asm__ volatile("dsb");
+    __asm__ volatile("isb");
+
     const uint32_t *source = &_sidata;
     for (uint32_t *destination = &_sdata; destination < &_edata; ++destination) {
         *destination = *source;
