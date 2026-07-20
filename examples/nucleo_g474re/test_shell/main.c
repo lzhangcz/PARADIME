@@ -59,8 +59,12 @@ static void send_response(size_t payload_length)
 
 static void handle_command(const paradime_octet_t *payload, size_t length)
 {
-    if (length == 0U) {
-        return; /* an empty command is not answerable */
+    if ((length == 0U) || (length > PAYLOAD_CAPACITY)) {
+        /* An empty command is not answerable, and a payload beyond the
+         * staging capacity must never reach the copy loops below: the
+         * decoder storage is sized by the encoded bound, so a legal frame
+         * can decode to slightly more than PAYLOAD_CAPACITY octets. */
+        return;
     }
 
     paradime_octet_t command = payload[0];
