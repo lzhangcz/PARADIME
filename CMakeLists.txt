@@ -23,7 +23,7 @@ if(PARADIME_BUILD_EXAMPLES)
         add_subdirectory(examples/posix/monitor_demo)
     elseif(PARADIME_PLATFORM STREQUAL "stm32g4")
         add_subdirectory(ports/stm32g4)
-        # example subdirectories land in Tasks 3-4
+        add_subdirectory(examples/nucleo_g474re/blinky)
     else()
         message(FATAL_ERROR "Unknown PARADIME_PLATFORM: ${PARADIME_PLATFORM}")
     endif()
