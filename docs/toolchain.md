@@ -36,19 +36,33 @@ Debian/Ubuntu:
 
 The Debian `gcovr` apt package is often stale; prefer `pipx install gcovr`.
 
-## Cross toolchains (needed for later milestones)
+## Cross-compilation (required for STM32G4)
 
-These are not needed for host development today, but they are listed here
-now so nobody has to hunt for them when the STM32G4 and C2000 ports begin.
+To cross-compile for the Nucleo-G474RE board, install the Arm GNU toolchain:
 
-- **Arm GNU toolchain** — provides `arm-none-eabi-gcc`, used for the
-  STM32G4 port.
+- **Arm GNU toolchain** — provides `arm-none-eabi-gcc` and related binaries.
 
   macOS:
 
       brew install --cask gcc-arm-embedded
 
-  Alternatively, download an installer from Arm's own download page.
+  Note: the installer package requires an administrator password. Alternatively,
+  download the installer from [Arm's download page](https://developer.arm.com/downloads/-/gnu-toolchain-arm-none-eabi)
+  and add the binary directory to your PATH.
+
+  Linux: download the appropriate release from [Arm's download page](https://developer.arm.com/downloads/-/gnu-toolchain-arm-none-eabi)
+  and add the binary directory to your PATH.
+
+  Verify:
+
+      arm-none-eabi-gcc --version
+
+  The `stm32g4` preset automatically discovers the toolchain via CMake's cross-compilation file.
+
+## Cross toolchains (needed for later milestones)
+
+These are not needed for host development or STM32G4 cross-compilation, but
+they are listed here now so nobody has to hunt for them when the C2000 port begins.
 
 - **TI C2000 compiler (ti-cgt-c2000), version 25.11.1.LTS** — used for the
   C2000 port, where `char` is 16 bits.

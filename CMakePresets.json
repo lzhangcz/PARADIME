@@ -49,13 +49,26 @@
                 "PARADIME_BUILD_TESTS": "OFF",
                 "CMAKE_C_CLANG_TIDY": "clang-tidy"
             }
+        },
+        {
+            "name": "stm32g4",
+            "displayName": "STM32G4 cross build (arm-none-eabi-gcc)",
+            "inherits": "base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc-cortex-m4f.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "MinSizeRel",
+                "PARADIME_BUILD_TESTS": "OFF",
+                "PARADIME_PLATFORM": "stm32g4",
+                "PARADIME_WARNINGS_AS_ERRORS": "ON"
+            }
         }
     ],
     "buildPresets": [
         { "name": "host-dev", "configurePreset": "host-dev" },
         { "name": "host-ci", "configurePreset": "host-ci" },
         { "name": "host-coverage", "configurePreset": "host-coverage" },
-        { "name": "static-analysis", "configurePreset": "static-analysis" }
+        { "name": "static-analysis", "configurePreset": "static-analysis" },
+        { "name": "stm32g4", "configurePreset": "stm32g4" }
     ],
     "testPresets": [
         {

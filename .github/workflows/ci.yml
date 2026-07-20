@@ -68,3 +68,15 @@ jobs:
             echo "core/ must not use the fixed-width 8-bit type; use paradime_octet_t"
             exit 1
           fi
+  cross-stm32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Arm GNU toolchain
+        uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: '13.2.Rel1'
+      - name: Configure
+        run: cmake --preset stm32g4
+      - name: Build
+        run: cmake --build --preset stm32g4

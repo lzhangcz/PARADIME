@@ -13,10 +13,28 @@ option(PARADIME_BUILD_TESTS "Build host unit tests" OFF)
 add_subdirectory(core)
 
 option(PARADIME_BUILD_EXAMPLES "Build example applications" OFF)
+set(PARADIME_PLATFORM
+    "host"
+    CACHE STRING "Platform whose port and examples are built (host or stm32g4)")
 
 if(PARADIME_BUILD_EXAMPLES)
-    add_subdirectory(ports/posix)
-    add_subdirectory(examples/posix/monitor_demo)
+    if(PARADIME_PLATFORM STREQUAL "host")
+        add_subdirectory(ports/posix)
+        add_subdirectory(examples/posix/monitor_demo)
+    elseif(PARADIME_PLATFORM STREQUAL "stm32g4")
+        # Enabled here, in the scope shared by ports/stm32g4 and the example
+        # directories below, so CMake's ASM rule variables are visible when
+        # each firmware executable (a sibling directory) compiles
+        # critical_section.S directly. Enabling it only inside
+        # ports/stm32g4/CMakeLists.txt would leave it invisible to those
+        # sibling directories.
+        enable_language(ASM)
+        add_subdirectory(ports/stm32g4)
+        add_subdirectory(examples/nucleo_g474re/blinky)
+        add_subdirectory(examples/nucleo_g474re/uart_echo)
+    else()
+        message(FATAL_ERROR "Unknown PARADIME_PLATFORM: ${PARADIME_PLATFORM}")
+    endif()
 endif()
 
 if(PARADIME_BUILD_TESTS)
