@@ -35,9 +35,19 @@ static paradime_uart_t uart;
 static paradime_tick_t tick;
 static paradime_gpio_t led;
 
-/* Response staging: payload plus room for the appended checksum. */
-static paradime_octet_t response[PAYLOAD_CAPACITY + 2U];
-static paradime_octet_t encoded[PARADIME_FRAME_ENCODED_BOUND(PAYLOAD_CAPACITY)];
+/*
+ * Response staging. The largest admitted command is PAYLOAD_CAPACITY (256)
+ * octets: one command octet plus up to 255 argument octets. Echo and ping
+ * answer with the command octet, the status octet, and every argument octet
+ * echoed back, so the largest response payload is 2 + 255 = 257 octets
+ * (PAYLOAD_CAPACITY + 1). paradime_frame_encode appends a two-octet checksum
+ * into this same buffer past the payload, so it must hold at least
+ * PAYLOAD_CAPACITY + 1 + 2 = PAYLOAD_CAPACITY + 3 octets. encoded is sized
+ * from the same 257-octet bound, since that is the largest payload_length
+ * ever passed to paradime_frame_encode.
+ */
+static paradime_octet_t response[PAYLOAD_CAPACITY + 1U + 2U];
+static paradime_octet_t encoded[PARADIME_FRAME_ENCODED_BOUND(PAYLOAD_CAPACITY + 1U)];
 
 static void send_response(size_t payload_length)
 {
