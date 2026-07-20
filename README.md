@@ -34,7 +34,8 @@ Requires CMake ≥ 3.25 and a C/C++ compiler.
 
 Flashing: the board enumerates as a USB mass-storage drive named NOD_G474RE;
 copy `build/stm32g4/examples/nucleo_g474re/blinky/blinky.bin` onto it and the
-board programs itself and resets. The green LED (LD2) blinks twice a second.
+board programs itself and resets. The green LED (LD2) toggles every half
+second, blinking once per second.
 
 For `uart_echo.bin`, connect a serial terminal to the board's virtual COM
 port at 115200 (for example `screen /dev/tty.usbmodem* 115200`) and type —
