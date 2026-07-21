@@ -61,6 +61,12 @@ class FrameClient:
         deadline are kept for the next call; corrupted frames are counted in
         ``checksum_error_count`` and otherwise ignored, matching the
         firmware's own silent-drop behavior.
+
+        The input buffer is flushed before each request, and the protocol is
+        strictly one response per command, so at most one complete payload is
+        ever decoded here; returning the first is therefore returning the only
+        one. If the firmware ever batched several frames into one response,
+        this would need to hand back the extra payloads too.
         """
         self._serial_connection.reset_input_buffer()
         self._receive_buffer = b""

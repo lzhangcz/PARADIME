@@ -24,7 +24,7 @@ machine right now: the portable core and the host GoogleTest suite.
 
 macOS:
 
-    brew install cmake clang-format gcovr llvm cppcheck
+    brew install git cmake clang-format gcovr llvm cppcheck
 
 clang-tidy lives in `$(brew --prefix llvm)/bin` (Homebrew's LLVM is
 keg-only, so it is not linked onto `PATH`); pass it explicitly, e.g.
@@ -32,7 +32,7 @@ keg-only, so it is not linked onto `PATH`); pass it explicitly, e.g.
 
 Debian/Ubuntu:
 
-    sudo apt-get install cmake clang-format-18 build-essential clang-tidy cppcheck
+    sudo apt-get install git cmake clang-format-18 build-essential clang-tidy cppcheck
 
 The Debian `gcovr` apt package is often stale; prefer `pipx install gcovr`.
 
