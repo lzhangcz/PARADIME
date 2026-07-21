@@ -15,7 +15,7 @@
 
 #define SHELL_BAUD             115200U
 #define LED_PORT_BASE          0x48000000U /* port A */
-#define LED_PIN_INDEX          5U          /* LD2 */
+#define LED_PIN_INDEX          15U         /* LD2, the blue user LED (PA15) */
 
 #define COMMAND_PING           0x01U
 #define COMMAND_VERSION        0x02U
@@ -166,7 +166,7 @@ int main(void)
     if (paradime_stm32g4_tick_init(&tick) != PARADIME_OK) {
         return 1;
     }
-    if (paradime_stm32g4_uart_init_lpuart1(&uart, SHELL_BAUD) != PARADIME_OK) {
+    if (paradime_stm32g4_uart_init_usart3(&uart, SHELL_BAUD) != PARADIME_OK) {
         return 1;
     }
     static paradime_stm32g4_gpio_t led_pin;

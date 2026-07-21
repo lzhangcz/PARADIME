@@ -38,7 +38,7 @@ The Debian `gcovr` apt package is often stale; prefer `pipx install gcovr`.
 
 ## Cross-compilation (required for STM32G4)
 
-To cross-compile for the Nucleo-G474RE board, install the Arm GNU toolchain:
+To cross-compile for the B-G474E-DPOW1 Discovery kit, install the Arm GNU toolchain:
 
 - **Arm GNU toolchain** — provides `arm-none-eabi-gcc` and related binaries.
 
@@ -92,13 +92,13 @@ work:
 
 Run the suite against a board:
 
-    .venv-hardware/bin/python -m pytest tests/hardware --board nucleo_g474re
+    .venv-hardware/bin/python -m pytest tests/hardware --board b_g474e_dpow1
 
 With no `--board` argument, or with the board unplugged, the tests that
 need hardware skip cleanly instead of failing — only the host-only
 wire-format tests run.
 
-The Nucleo-G474RE needs no separate flashing tool: it enumerates as a USB
+The B-G474E-DPOW1 needs no separate flashing tool: it enumerates as a USB
 mass-storage volume, and the test rig flashes it by copying the firmware
 image onto that volume, the same way `README.md` describes for `blinky`
 and `uart_echo`. OpenOCD, TI UniFlash, or `dslite` are only needed for

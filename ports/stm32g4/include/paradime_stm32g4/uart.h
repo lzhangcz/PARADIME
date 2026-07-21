@@ -10,13 +10,14 @@ extern "C" {
 #endif
 
 /*
- * LPUART1 on pins PA2 (transmit) and PA3 (receive) — the Nucleo board's
- * ST-LINK virtual COM port — behind the frozen uart interface. Polled,
- * non-blocking, 8 data bits, no parity, one stop bit. The peripheral runs
- * from the 16 MHz reset clock; the baud rate must satisfy the LPUART
- * constraint clock >= 3 x baud (115200 does, comfortably).
+ * USART3 on pins PC10 (transmit) and PC11 (receive) — the B-G474E-DPOW1
+ * Discovery kit's ST-LINK virtual COM port — behind the frozen uart
+ * interface. Polled, non-blocking, 8 data bits, no parity, one stop bit.
+ * The peripheral runs from the 16 MHz reset clock (PCLK1) with oversampling
+ * by 16, so the baud rate must satisfy clock >= 16 x baud (115200 does,
+ * comfortably).
  */
-paradime_error_t paradime_stm32g4_uart_init_lpuart1(paradime_uart_t *uart, uint32_t baud);
+paradime_error_t paradime_stm32g4_uart_init_usart3(paradime_uart_t *uart, uint32_t baud);
 
 #ifdef __cplusplus
 }

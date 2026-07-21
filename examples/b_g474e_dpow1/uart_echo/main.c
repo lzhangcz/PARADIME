@@ -11,7 +11,7 @@
 int main(void)
 {
     paradime_uart_t uart;
-    if (paradime_stm32g4_uart_init_lpuart1(&uart, ECHO_BAUD) != PARADIME_OK) {
+    if (paradime_stm32g4_uart_init_usart3(&uart, ECHO_BAUD) != PARADIME_OK) {
         return 1;
     }
 
