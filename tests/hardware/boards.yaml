@@ -1,0 +1,12 @@
+# Board registry for the hardware-in-the-loop pytest rig.
+#
+# Each entry describes how to find and program one board: the glob for its
+# virtual serial port, the baud rate the test-shell firmware runs at, which
+# flasher to use, the glob for its mass-storage volume, and the firmware
+# image to copy onto it (a path relative to the repository root).
+b_g474e_dpow1:
+  serial_port_glob: "/dev/tty.usbmodem*"
+  baud: 115200
+  flasher: mass_storage
+  volume_glob: "/Volumes/DIS_G474RE*"
+  firmware: build/stm32g4/examples/b_g474e_dpow1/test_shell/test_shell.bin

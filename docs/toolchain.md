@@ -38,7 +38,7 @@ The Debian `gcovr` apt package is often stale; prefer `pipx install gcovr`.
 
 ## Cross-compilation (required for STM32G4)
 
-To cross-compile for the Nucleo-G474RE board, install the Arm GNU toolchain:
+To cross-compile for the B-G474E-DPOW1 Discovery kit, install the Arm GNU toolchain:
 
 - **Arm GNU toolchain** — provides `arm-none-eabi-gcc` and related binaries.
 
@@ -72,13 +72,35 @@ they are listed here now so nobody has to hunt for them when the C2000 port begi
   unzip it, run the installer app, and then set the `TI_CGT_C2000_ROOT`
   environment variable to the directory where it was installed.
 
-## Hardware-in-the-loop testing (later milestones)
+## Hardware-in-the-loop testing
 
-Not needed yet — these support running the pytest-based hardware tests
-against real boards once that work begins.
+These tools support `tests/hardware`, the pytest-based rig that talks to a
+real board over its virtual serial port and runs the test-shell protocol
+(ping, version, gpio, echo, timer, CRC-32).
 
-- **Python 3.10 or newer** — not needed yet; runs the hardware-in-the-loop
-  test suite.
-- **OpenOCD** — not needed yet; flashes and debugs the ARM targets.
-- **TI UniFlash or dslite** — not needed yet; flashes and debugs the C2000
-  targets.
+- **Python 3.10 or newer, required** — the rig's client code uses the
+  modern `X | None` union syntax in its type hints, which older
+  interpreters cannot parse. Check your version with `python3 --version`
+  before setting up the virtual environment.
+
+Set up a dedicated virtual environment and install the rig's dependencies
+into it — keep this separate from any environment used for other Python
+work:
+
+    python3 -m venv .venv-hardware
+    .venv-hardware/bin/pip install -r tests/hardware/requirements.txt
+
+Run the suite against a board:
+
+    .venv-hardware/bin/python -m pytest tests/hardware --board b_g474e_dpow1
+
+With no `--board` argument, or with the board unplugged, the tests that
+need hardware skip cleanly instead of failing — only the host-only
+wire-format tests run.
+
+The B-G474E-DPOW1 needs no separate flashing tool: it enumerates as a USB
+mass-storage volume, and the test rig flashes it by copying the firmware
+image onto that volume, the same way `README.md` describes for `blinky`
+and `uart_echo`. OpenOCD, TI UniFlash, or `dslite` are only needed for
+boards that do not expose mass-storage programming, and are not required
+for the work done so far.

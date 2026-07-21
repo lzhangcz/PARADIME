@@ -1,14 +1,16 @@
 /*
- * Blinky, the PARADIME way: the on-board LED (LD2, pin PA5) toggles every
- * 500 milliseconds — driven by the cooperative scheduler over the SysTick
- * tick source, through the frozen gpio interface.
+ * Blinky, the PARADIME way: the on-board blue LED (LD2, pin PA15) toggles
+ * every 500 milliseconds — driven by the cooperative scheduler over the
+ * SysTick tick source, through the frozen gpio interface. PA15 boots as
+ * JTDI with a pull-up (the LED glows dimly at reset); the board debugs over
+ * SWD, so JTDI is unused and PA15 is free to drive as a plain output.
  */
 #include "paradime/utility/scheduler.h"
 #include "paradime_stm32g4/gpio.h"
 #include "paradime_stm32g4/tick.h"
 
 #define STM32G4_GPIOA_BASE_ADDRESS 0x48000000U
-#define LED_PIN_INDEX              5U
+#define LED_PIN_INDEX              15U
 #define BLINK_PERIOD_TICKS         500U
 
 static paradime_gpio_t led;

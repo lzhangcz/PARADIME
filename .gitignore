@@ -11,5 +11,5 @@ compile_commands.json
 
 # Python (hardware-in-the-loop tests, tools)
 __pycache__/
-.venv/
+.venv*/
 *.egg-info/
