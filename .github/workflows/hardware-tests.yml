@@ -1,0 +1,49 @@
+# Hardware-in-the-loop tests for PARADIME.
+#
+# This workflow needs a self-hosted macOS runner labeled
+# [self-hosted, hardware] with a B-G474E-DPOW1 Discovery kit attached. The
+# board globs in tests/hardware/boards.yaml are macOS paths
+# (/dev/tty.usbmodem*, /Volumes/DIS_G474RE*), so a Linux runner would not
+# match them. No flashing tool is required: the rig programs the board by
+# copying test_shell.bin onto the mass-storage volume it enumerates.
+#
+# Until such a runner is registered, this workflow only runs on manual
+# dispatch. Uncomment the schedule below to add the nightly run once a
+# runner exists, otherwise every night queues a job nothing can pick up.
+name: hardware-tests
+
+on:
+  # schedule:
+  #   - cron: "0 7 * * *" # nightly, 07:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  hardware-in-the-loop:
+    runs-on: [self-hosted, hardware]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Configure the stm32g4 preset
+        run: cmake --preset stm32g4
+
+      - name: Build the stm32g4 preset
+        run: cmake --build --preset stm32g4
+
+      - name: Set up the hardware test rig's virtual environment
+        run: |
+          python3 -m venv .venv-hardware
+          .venv-hardware/bin/pip install -r tests/hardware/requirements.txt
+
+      - name: Run the hardware-in-the-loop test suite
+        run: |
+          .venv-hardware/bin/python -m pytest tests/hardware \
+            --board b_g474e_dpow1 \
+            --junit-xml=hardware-results.xml
+
+      - name: Upload the JUnit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardware-results
+          path: hardware-results.xml

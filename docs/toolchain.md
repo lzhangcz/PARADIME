@@ -65,12 +65,22 @@ These are not needed for host development or STM32G4 cross-compilation, but
 they are listed here now so nobody has to hunt for them when the C2000 port begins.
 
 - **TI C2000 compiler (ti-cgt-c2000), version 25.11.1.LTS** — used for the
-  C2000 port, where `char` is 16 bits.
+  C2000 port, where `char` is 16 bits. Any recent LTS build of the 25.11
+  series works; the version below is the one the download link points to.
 
   macOS arm64: download the installer archive from
   https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-xqxJ05PLfM/25.11.1.LTS/ti_cgt_c2000_25.11.1.LTS_osx-arm64_installer.app.zip,
-  unzip it, run the installer app, and then set the `TI_CGT_C2000_ROOT`
-  environment variable to the directory where it was installed.
+  unzip it, and run the installer app. It installs into
+  `/Applications/ti/ti-cgt-c2000_<version>` by default. Set the
+  `TI_CGT_C2000_ROOT` environment variable to that directory, and verify
+  the install by printing the compiler's version:
+
+      "$TI_CGT_C2000_ROOT/bin/cl2000" --compiler_revision
+
+  Note that the download server serves only the exact versions it
+  publishes, so a link built for a version TI has retired returns 404;
+  browse [TI's C2000 compiler downloads](https://www.ti.com/tool/C2000-CGT)
+  if the link above stops resolving.
 
 ## Hardware-in-the-loop testing
 
