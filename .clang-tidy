@@ -1,4 +1,8 @@
 ---
+# bugprone-easily-swappable-parameters is disabled deliberately: the C API
+# has functions with adjacent same-type parameters (for example base/length
+# or port/pin) whose meaning is clear at the call site, and the check would
+# only add noise without catching a real defect here.
 Checks: >
   bugprone-*,
   clang-analyzer-*,

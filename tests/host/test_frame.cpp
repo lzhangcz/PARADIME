@@ -141,3 +141,16 @@ TEST(FrameEncodeTest, ReportsFullWhenThePayloadBufferLacksCrcRoom)
     EXPECT_EQ(paradime_frame_encode(payload, 3U, 3U, output, 16U, &output_length),
               PARADIME_ERROR_FULL);
 }
+
+TEST(FrameEncodeTest, ReportsFullWhenTheOutputLacksDelimiterRoom)
+{
+    /* One data octet plus its two CRC octets COBS-encode to exactly four
+     * octets. An output buffer of exactly four octets lets the COBS encoding
+     * fit but leaves no room for the trailing zero delimiter; the encoder
+     * must report that rather than emit a frame missing its delimiter. */
+    paradime_octet_t payload[3] = {0x01}; /* holds one data octet plus the CRC */
+    paradime_octet_t output[4] = {};
+    size_t output_length = 0U;
+    EXPECT_EQ(paradime_frame_encode(payload, 1U, 3U, output, 4U, &output_length),
+              PARADIME_ERROR_FULL);
+}
