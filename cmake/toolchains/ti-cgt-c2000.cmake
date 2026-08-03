@@ -39,6 +39,15 @@ foreach(paradime_required_tool IN ITEMS cl2000 ar2000)
     endif()
 endforeach()
 
+# CMake's compiler ABI detection runs a nested try_compile() in its own
+# isolated scratch cache, which does not inherit the outer project's cache
+# variables (only OS environment variables cross into it). Without this,
+# a TI_CGT_C2000_ROOT value supplied only via -D on the command line would
+# not reach that nested configure, this guard would re-fire from inside the
+# scratch project, and configure would abort with a confusing wrapped error
+# instead of the clean message above.
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES TI_CGT_C2000_ROOT)
+
 set(CMAKE_C_COMPILER "${TI_CGT_C2000_ROOT}/bin/cl2000")
 set(CMAKE_AR "${TI_CGT_C2000_ROOT}/bin/ar2000")
 
