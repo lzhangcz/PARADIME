@@ -28,16 +28,21 @@ before it merges.
 `core/include/paradime/portability.h` states, as compile-time assertions,
 what portable code depends on: `paradime_octet_t` is unsigned, one octet
 occupies exactly one addressable unit, an octet round-trips the value 0xFF,
-and the checksum types are exactly 16 and 32 bits wide. There is
-deliberately no assertion that a byte is at least 8 bits — ISO C99
-§5.2.4.2.1 already guarantees `CHAR_BIT >= 8` for every conforming
-implementation, so such an assertion could never fail and would guard
-nothing. `core/src/portability.c` exists solely to make every toolchain
-compile these assertions, so the contract is checked on the host, on
-arm-none-eabi, and on the C2000 alike.
+and the checksum types are exactly 16 and 32 bits wide. Every one of these
+properties is already guaranteed by conforming ISO C99 for any target that
+has the types involved, so none of them can actually fail on a conforming
+compiler — they are not a target-conformance check. What they do guard is
+the `paradime_octet_t` typedef in `types.h`: if a future edit silently
+widens it or makes it signed, the corresponding assertion fails to compile
+immediately instead of the code quietly producing wrong checksums or
+byte-stuffing output. `core/src/portability.c` exists solely to make every
+toolchain compile these assertions, so that regression guard runs on the
+host, on arm-none-eabi, and on the C2000 alike.
 
-A target that violates any of these fails to build with a clear diagnostic
-rather than producing subtly wrong output.
+There is deliberately no assertion that a byte is at least 8 bits — ISO C99
+§5.2.4.2.1 already guarantees `CHAR_BIT >= 8` for every conforming
+implementation, and unlike the assertions above there is no typedef here
+whose accidental change it would catch either. It would guard nothing.
 
 ## Measured type sizes on the C28x
 
@@ -63,7 +68,7 @@ The gate proves that the code compiles and that the stated assumptions hold
 on the target. It does not prove that the code produces the same bytes
 there. Compile-time assertions cannot check the run-time invariant that
 octets taken off a wire stay masked to 0xFF — that is enforced by the
-`& 0xFFU` masks in `crc.c` and `cobs.c`.
+`& 0xFFU` masks in `crc.c`, `cobs.c`, and `frame.c`.
 
 Establishing byte-level agreement needs real silicon: a checksum computed on
 the host and on the target over the same input, compared. That is the

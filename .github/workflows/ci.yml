@@ -114,8 +114,10 @@ jobs:
           set -euo pipefail
           # The installer may place the toolchain directly in the prefix or in
           # a versioned subdirectory of it; find the directory that actually
-          # holds bin/cl2000 rather than assuming either layout.
-          compiler="$(find "${TI_CGT_C2000_INSTALL_PREFIX}" -type f -name cl2000 -print -quit)"
+          # holds bin/cl2000 rather than assuming either layout. Match
+          # regular files or symlinks, since a symlinked cl2000 driver is a
+          # plausible installer layout that -type f alone would miss.
+          compiler="$(find "${TI_CGT_C2000_INSTALL_PREFIX}" \( -type f -o -type l \) -name cl2000 -print -quit)"
           if [ -z "$compiler" ]; then
             echo "cl2000 was not found under ${TI_CGT_C2000_INSTALL_PREFIX}"
             exit 1
