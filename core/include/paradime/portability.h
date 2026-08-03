@@ -26,8 +26,18 @@ extern "C" {
  * silicon by the hardware-in-the-loop suite.
  */
 
-/* Core never assumes an octet is exactly 8 bits, only that it is at least 8. */
-PARADIME_STATIC_ASSERT(CHAR_BIT >= 8, char_bit_is_at_least_8);
+/*
+ * Core never assumes an octet is exactly 8 bits (CHAR_BIT is 16 on the
+ * C2000). It does assume octet values are unsigned, because the consistent
+ * overhead byte stuffing encoder and both checksums shift and mask them; a
+ * signed paradime_octet_t would change the results of those operations.
+ *
+ * There is deliberately no assertion on CHAR_BIT itself: ISO C99 5.2.4.2.1
+ * already guarantees CHAR_BIT >= 8 for every conforming implementation, so
+ * such an assertion could never fail and would guard nothing. Do not add
+ * one back.
+ */
+PARADIME_STATIC_ASSERT((paradime_octet_t)-1 > 0, octet_type_is_unsigned);
 
 /*
  * One octet occupies exactly one addressable unit. Every buffer-length
