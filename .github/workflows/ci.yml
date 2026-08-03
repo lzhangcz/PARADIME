@@ -81,3 +81,51 @@ jobs:
         run: cmake --preset stm32g4
       - name: Build
         run: cmake --build --preset stm32g4
+
+  cross-c2000:
+    runs-on: ubuntu-latest
+    env:
+      # The one place a version is pinned. The installer URL is version-exact:
+      # TI's download server returns 404 for releases it has retired, so if
+      # this job starts failing on download, bump the version here and check
+      # docs/toolchain.md for the downloads page.
+      TI_CGT_C2000_VERSION: 25.11.1.LTS
+      TI_CGT_C2000_INSTALL_PREFIX: ${{ github.workspace }}/.ti-cgt-c2000
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the TI C2000 compiler
+        id: cache-ti-cgt-c2000
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.TI_CGT_C2000_INSTALL_PREFIX }}
+          key: ti-cgt-c2000-${{ env.TI_CGT_C2000_VERSION }}-linux-x64
+      - name: Install the TI C2000 compiler
+        if: steps.cache-ti-cgt-c2000.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          installer="ti_cgt_c2000_${TI_CGT_C2000_VERSION}_linux-x64_installer.bin"
+          curl -fsSL -o "$installer" \
+            "https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-xqxJ05PLfM/${TI_CGT_C2000_VERSION}/${installer}"
+          chmod +x "$installer"
+          "./$installer" --mode unattended --unattendedmodeui none \
+            --prefix "${TI_CGT_C2000_INSTALL_PREFIX}"
+      - name: Resolve the compiler installation root
+        run: |
+          set -euo pipefail
+          # The installer may place the toolchain directly in the prefix or in
+          # a versioned subdirectory of it; find the directory that actually
+          # holds bin/cl2000 rather than assuming either layout.
+          compiler="$(find "${TI_CGT_C2000_INSTALL_PREFIX}" -type f -name cl2000 -print -quit)"
+          if [ -z "$compiler" ]; then
+            echo "cl2000 was not found under ${TI_CGT_C2000_INSTALL_PREFIX}"
+            exit 1
+          fi
+          root="$(dirname "$(dirname "$compiler")")"
+          echo "TI_CGT_C2000_ROOT=$root" >> "$GITHUB_ENV"
+      - name: Report the compiler version
+        run: |
+          "$TI_CGT_C2000_ROOT/bin/cl2000" --compiler_revision
+      - name: Configure
+        run: cmake --preset c2000
+      - name: Build
+        run: cmake --build --preset c2000
