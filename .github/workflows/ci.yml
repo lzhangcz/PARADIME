@@ -14,8 +14,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang-format-18
       - name: Check formatting
         run: |
-          find core tests -name '*.h' -o -name '*.c' -o -name '*.cpp' \
-            | xargs clang-format-18 --dry-run --Werror
+          set -o pipefail
+          find core tests \( -name '*.h' -o -name '*.c' -o -name '*.cpp' \) -print0 \
+            | xargs -0 -r clang-format-18 --dry-run --Werror
 
   host-test:
     strategy:
