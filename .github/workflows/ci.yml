@@ -9,7 +9,7 @@ jobs:
   format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install clang-format
         run: sudo apt-get update && sudo apt-get install -y clang-format-18
       - name: Check formatting
@@ -24,7 +24,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake --preset host-ci
       - name: Build
@@ -35,7 +35,7 @@ jobs:
   coverage:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install gcovr
         run: pipx install gcovr
       - name: Configure
@@ -52,7 +52,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install analyzers
         run: sudo apt-get update && sudo apt-get install -y clang-tidy cppcheck
       - name: Run clang-tidy via the static-analysis preset
@@ -72,7 +72,7 @@ jobs:
   cross-stm32:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install the Arm GNU toolchain
         uses: carlosperate/arm-none-eabi-gcc-action@v1
         with:
@@ -92,10 +92,10 @@ jobs:
       TI_CGT_C2000_VERSION: 25.11.1.LTS
       TI_CGT_C2000_INSTALL_PREFIX: ${{ github.workspace }}/.ti-cgt-c2000
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Cache the TI C2000 compiler
         id: cache-ti-cgt-c2000
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.TI_CGT_C2000_INSTALL_PREFIX }}
           key: ti-cgt-c2000-${{ env.TI_CGT_C2000_VERSION }}-linux-x64

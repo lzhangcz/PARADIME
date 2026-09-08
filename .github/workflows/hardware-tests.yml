@@ -22,7 +22,7 @@ jobs:
     runs-on: [self-hosted, hardware]
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configure the stm32g4 preset
         run: cmake --preset stm32g4
@@ -43,7 +43,7 @@ jobs:
 
       - name: Upload the JUnit test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hardware-results
           path: hardware-results.xml
