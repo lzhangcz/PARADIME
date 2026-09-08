@@ -19,7 +19,10 @@ uart_echo firmware for the B-G474E-DPOW1 Discovery kit, cross-compiled by the
 stm32g4 preset, plus a test-shell firmware and a pytest-based hardware test rig that
 drives it over the board's serial port to check framing, timing, and CRC-32
 against real hardware. Continuous integration enforces formatting, static
-analysis, and a ninety percent line-coverage gate.
+analysis, and a ninety percent line-coverage gate. The portable core is also
+compile-gated against the TI C2000 compiler, where a byte is 16 bits, so the
+portability claim is checked by a compiler rather than asserted in a
+comment.
 
 ## Quick start (host)
 
@@ -56,6 +59,7 @@ then run it:
 
 - [Architecture](docs/architecture.md)
 - [Coding conventions](docs/conventions.md)
+- [Portability](docs/portability.md)
 - [Toolchain setup](docs/toolchain.md)
 
 ## License

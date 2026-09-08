@@ -61,6 +61,18 @@
                 "PARADIME_PLATFORM": "stm32g4",
                 "PARADIME_WARNINGS_AS_ERRORS": "ON"
             }
+        },
+        {
+            "name": "c2000",
+            "displayName": "C2000 portability gate (ti-cgt-c2000, compile only)",
+            "inherits": "base",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/ti-cgt-c2000.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "MinSizeRel",
+                "PARADIME_BUILD_TESTS": "OFF",
+                "PARADIME_BUILD_EXAMPLES": "OFF",
+                "PARADIME_WARNINGS_AS_ERRORS": "ON"
+            }
         }
     ],
     "buildPresets": [
@@ -68,7 +80,8 @@
         { "name": "host-ci", "configurePreset": "host-ci" },
         { "name": "host-coverage", "configurePreset": "host-coverage" },
         { "name": "static-analysis", "configurePreset": "static-analysis" },
-        { "name": "stm32g4", "configurePreset": "stm32g4" }
+        { "name": "stm32g4", "configurePreset": "stm32g4" },
+        { "name": "c2000", "configurePreset": "c2000" }
     ],
     "testPresets": [
         {
