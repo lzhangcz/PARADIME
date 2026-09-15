@@ -2,7 +2,7 @@
 
 Request payloads are ``[command_octet, arguments...]``; response payloads are
 ``[command_octet, status_octet, data...]``, where a status of zero means the
-command succeeded. See ``examples/nucleo_g474re/test_shell/main.c`` for the
+command succeeded. See ``tests/hardware/firmware/test_shell/main.c`` for the
 firmware side of this protocol.
 """
 
