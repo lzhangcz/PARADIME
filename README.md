@@ -47,7 +47,8 @@ port at 115200 (for example `screen /dev/tty.usbmodem* 115200`) and type —
 every character comes back.
 
 To run the hardware-in-the-loop pytest suite against a board flashed with
-`test_shell.bin`, set up a virtual environment and install its dependencies:
+`build/stm32g4/tests/hardware/firmware/test_shell/test_shell.bin` (the rig
+flashes it for you unless `--no-flash` is given), set up a virtual environment and install its dependencies:
 
     python3 -m venv .venv-hardware && .venv-hardware/bin/pip install -r tests/hardware/requirements.txt
 

@@ -22,7 +22,7 @@ if(PARADIME_BUILD_EXAMPLES)
         add_subdirectory(ports/posix)
         add_subdirectory(examples/posix/monitor_demo)
     elseif(PARADIME_PLATFORM STREQUAL "stm32g4")
-        # Enabled here, in the scope shared by ports/stm32g4 and the example
+        # Enabled here, in the scope shared by ports/stm32g4 and the firmware
         # directories below, so CMake's ASM rule variables are visible when
         # each firmware executable (a sibling directory) compiles
         # critical_section.S directly. Enabling it only inside
@@ -32,7 +32,9 @@ if(PARADIME_BUILD_EXAMPLES)
         add_subdirectory(ports/stm32g4)
         add_subdirectory(examples/b_g474e_dpow1/blinky)
         add_subdirectory(examples/b_g474e_dpow1/uart_echo)
-        add_subdirectory(examples/b_g474e_dpow1/test_shell)
+        # The device side of the hardware-in-the-loop tests, not an example,
+        # but it needs the port above, so it builds alongside the examples.
+        add_subdirectory(tests/hardware/firmware/test_shell)
     else()
         message(FATAL_ERROR "Unknown PARADIME_PLATFORM: ${PARADIME_PLATFORM}")
     endif()

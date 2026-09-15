@@ -9,4 +9,4 @@ b_g474e_dpow1:
   baud: 115200
   flasher: mass_storage
   volume_glob: "/Volumes/DIS_G474RE*"
-  firmware: build/stm32g4/examples/b_g474e_dpow1/test_shell/test_shell.bin
+  firmware: build/stm32g4/tests/hardware/firmware/test_shell/test_shell.bin
