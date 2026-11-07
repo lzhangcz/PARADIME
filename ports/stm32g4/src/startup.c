@@ -29,6 +29,21 @@ static void default_handler(void)
     }
 }
 
+/*
+ * The supervisor call and pendable service call exceptions are what an RTOS
+ * kernel uses to start its first task and to switch tasks. Bare-metal
+ * firmware never raises them, so by default both fall through to
+ * default_handler. They are named, weak aliases rather than direct
+ * default_handler entries so an RTOS port can claim them simply by
+ * defining a function with the same name: a strong definition anywhere in
+ * the link replaces the weak one, and nothing in this file changes. The
+ * FreeRTOS template does this by renaming the kernel's handlers to these
+ * names in its FreeRTOSConfig.h.
+ */
+void paradime_stm32g4_supervisor_call_handler(void) __attribute__((weak, alias("default_handler")));
+void paradime_stm32g4_pendable_service_handler(void)
+    __attribute__((weak, alias("default_handler")));
+
 __attribute__((section(".vector_table"), used)) static void (*const vector_table[])(void) = {
     (void (*)(void))(uintptr_t)&_estack, /* initial stack pointer */
     &paradime_stm32g4_reset_handler,     /* reset */
@@ -40,12 +55,12 @@ __attribute__((section(".vector_table"), used)) static void (*const vector_table
     0,
     0,
     0,
-    0,                                 /* reserved */
-    &default_handler,                  /* supervisor call */
-    &default_handler,                  /* debug monitor */
-    0,                                 /* reserved */
-    &default_handler,                  /* pendable service call */
-    &paradime_stm32g4_systick_handler, /* system tick */
+    0,                                          /* reserved */
+    &paradime_stm32g4_supervisor_call_handler,  /* supervisor call */
+    &default_handler,                           /* debug monitor */
+    0,                                          /* reserved */
+    &paradime_stm32g4_pendable_service_handler, /* pendable service call */
+    &paradime_stm32g4_systick_handler,          /* system tick */
     /* External interrupt vectors are appended here as peripherals need them. */
 };
 
