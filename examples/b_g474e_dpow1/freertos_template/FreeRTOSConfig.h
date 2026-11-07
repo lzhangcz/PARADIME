@@ -25,9 +25,9 @@
 /*
  * The processor clock in hertz. The kernel uses it only to program SysTick.
  * The paradime stm32g4 port leaves the chip on its reset clock, the 16 MHz
- * internal oscillator (HSI16; RM0440 section 7, "Reset and clock control"),
+ * internal oscillator (HSI16; RM0440 section 7, "Reset and clock control (RCC)", p. 279),
  * so this must say 16 MHz. Zephyr's board definition instead runs the PLL
- * at 170 MHz and takes the value from the device tree.
+ * at 128 MHz and takes the value from the device tree.
  */
 #define configCPU_CLOCK_HZ 16000000U
 
@@ -120,9 +120,9 @@
 /*
  * The STM32G4 interrupt controller (NVIC) implements 4 priority bits, the
  * top 4 bits of each 8-bit priority field, so priorities run 0 (most
- * urgent) to 15 (least urgent). See RM0440 section 13.1 ("Nested vectored
- * interrupt controller") and PM0214 section 4.3.7 ("Interrupt priority
- * registers").
+ * urgent) to 15 (least urgent). See RM0440 section 14.1 ("NVIC main
+ * features", p. 436) and PM0214 section 4.3.7 ("Interrupt priority
+ * register x (NVIC_IPRx)", p. 215).
  */
 #define configPRIO_BITS 4
 

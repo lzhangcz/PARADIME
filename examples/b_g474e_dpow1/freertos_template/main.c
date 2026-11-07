@@ -28,7 +28,13 @@
 #include "paradime_stm32g4/gpio.h"
 #include "paradime_stm32g4/uart.h"
 
-/* LD2 (blue) is on PA15; see the board user manual UM2577. */
+/*
+ * LD2 (blue) is on PA15: board user manual UM2577, section 12.9 "Buttons
+ * and LEDs function" (p. 31). The ST-LINK virtual COM port is wired to
+ * PC10 (TX) and PC11 (RX) (UM2577 section 8.4, p. 16); the paradime port
+ * drives those pins as USART3, their alternate function 7 in the
+ * STM32G474RE datasheet's alternate-function table (p. 75).
+ */
 #define STM32G4_GPIOA_BASE_ADDRESS 0x48000000U
 #define LED_PIN_INDEX              15U
 
