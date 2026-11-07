@@ -29,7 +29,7 @@ review otherwise.
   The receiver parameter is always named `me` and always comes first.
 - No heap, ever, in `core/`. Variable-size storage (buffers, queues) is a
   caller-provided backing array passed to `_init`.
-- House style for configuration: C99 designated initializers, usually as a
+- House style for configuration: C11 designated initializers, usually as a
   compound literal:
 
       paradime_ring_buffer_t buffer;

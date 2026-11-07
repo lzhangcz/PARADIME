@@ -1,5 +1,5 @@
 # The port uses GNU extensions deliberately (section attributes in
-# startup.c, the .S critical section); core stays strict C99.
+# startup.c, the .S critical section); core stays strict C11.
 enable_language(ASM)
 
 add_library(paradime_port_stm32g4 STATIC src/gpio.c src/tick.c src/uart.c)
@@ -11,7 +11,7 @@ target_link_libraries(paradime_port_stm32g4 PUBLIC paradime::core)
 
 set_target_properties(
     paradime_port_stm32g4
-    PROPERTIES C_STANDARD 99
+    PROPERTIES C_STANDARD 11
                C_STANDARD_REQUIRED ON
                C_EXTENSIONS ON)
 
@@ -54,7 +54,7 @@ function(paradime_add_firmware target)
     set_target_properties(
         ${target}
         PROPERTIES SUFFIX ".elf"
-                   C_STANDARD 99
+                   C_STANDARD 11
                    C_STANDARD_REQUIRED ON
                    C_EXTENSIONS OFF)
     paradime_apply_warnings(${target})

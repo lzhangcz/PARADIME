@@ -14,10 +14,10 @@ extern "C" {
  * past a failed PARADIME_ASSERT is unreachable, and reports false-positive
  * null-dereference findings on the arguments the assert just checked.
  */
-#if defined(__GNUC__) || defined(__clang__)
-#define PARADIME_NORETURN __attribute__((noreturn))
+#ifdef __cplusplus
+#define PARADIME_NORETURN [[noreturn]]
 #else
-#define PARADIME_NORETURN
+#define PARADIME_NORETURN _Noreturn
 #endif
 
 /*
@@ -26,7 +26,7 @@ extern "C" {
  * its own paradime_assert_fail: the linker prefers application objects over
  * static-library members, so the default is simply never pulled in.
  */
-void paradime_assert_fail(const char *file, int line) PARADIME_NORETURN;
+PARADIME_NORETURN void paradime_assert_fail(const char *file, int line);
 
 /* Set to 0 to compile all asserts out. */
 #ifndef PARADIME_ASSERT_ENABLED

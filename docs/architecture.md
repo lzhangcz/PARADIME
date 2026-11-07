@@ -8,7 +8,7 @@ anything higher, and `core/` never includes anything outside itself.
     ports/           implement the hardware and operating-system interfaces
         │            (posix today; STM32G4 and C2000 F28P65x planned)
         │
-    core/            100 % portable C99 — the framework itself
+    core/            100 % portable C11 — the framework itself
 
 ## Core layout
 

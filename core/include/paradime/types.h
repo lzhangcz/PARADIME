@@ -32,11 +32,16 @@ typedef uint_least8_t paradime_octet_t;
     ((type *)(void *)((char *)(void *)(pointer) - offsetof(type, member)))
 
 /*
- * Compile-time assertion usable in C99 (shim for C11 _Static_assert).
- * Fails compilation with a negative array size when the condition is false.
+ * Compile-time assertion. The name becomes the diagnostic message, so a
+ * failure reads "static assertion failed: <name>". C11 spells it
+ * _Static_assert; the host tests include this header from C++, where the
+ * keyword is static_assert.
  */
-#define PARADIME_STATIC_ASSERT(condition, name)                                                    \
-    typedef char paradime_static_assert_##name[(condition) ? 1 : -1]
+#ifdef __cplusplus
+#define PARADIME_STATIC_ASSERT(condition, name) static_assert(condition, #name)
+#else
+#define PARADIME_STATIC_ASSERT(condition, name) _Static_assert(condition, #name)
+#endif
 
 #ifdef __cplusplus
 }

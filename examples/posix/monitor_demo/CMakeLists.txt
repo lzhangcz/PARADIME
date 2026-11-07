@@ -4,7 +4,7 @@ target_compile_definitions(monitor_demo PRIVATE _POSIX_C_SOURCE=200809L)
 
 set_target_properties(
     monitor_demo
-    PROPERTIES C_STANDARD 99
+    PROPERTIES C_STANDARD 11
                C_STANDARD_REQUIRED ON
                C_EXTENSIONS OFF)
 
