@@ -59,6 +59,13 @@ To cross-compile for the B-G474E-DPOW1 Discovery kit, install the Arm GNU toolch
 
   The `stm32g4` preset automatically discovers the toolchain via CMake's cross-compilation file.
 
+- **FreeRTOS kernel, V11.3.3** — used by the FreeRTOS template
+  (`examples/b_g474e_dpow1/freertos_template`). Nothing to install: the
+  `stm32g4` preset downloads this exact release from
+  https://github.com/FreeRTOS/FreeRTOS-Kernel at configure time
+  (`ports/freertos/CMakeLists.txt`), so the first configure needs network
+  access. The sources land in `build/stm32g4/_deps/freertos_kernel-src`.
+
 ## Cross toolchains (needed for later milestones)
 
 These are not needed for host development or STM32G4 cross-compilation, but

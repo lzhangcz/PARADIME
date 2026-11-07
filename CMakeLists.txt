@@ -31,8 +31,10 @@ if(PARADIME_BUILD_EXAMPLES)
         # sibling directories.
         enable_language(ASM)
         add_subdirectory(ports/stm32g4)
+        add_subdirectory(ports/freertos)
         add_subdirectory(examples/b_g474e_dpow1/blinky)
         add_subdirectory(examples/b_g474e_dpow1/uart_echo)
+        add_subdirectory(examples/b_g474e_dpow1/freertos_template)
         # The device side of the hardware-in-the-loop tests, not an example,
         # but it needs the port above, so it builds alongside the examples.
         add_subdirectory(tests/hardware/firmware/test_shell)
