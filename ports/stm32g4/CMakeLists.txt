@@ -63,6 +63,7 @@ function(paradime_add_firmware_with_critical_section target critical_section_sou
                    C_STANDARD_REQUIRED ON
                    C_EXTENSIONS OFF)
     paradime_apply_warnings(${target})
+    paradime_check_no_dynamic_allocation(${target})
     add_custom_command(
         TARGET ${target}
         POST_BUILD

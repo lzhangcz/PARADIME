@@ -7,6 +7,7 @@ project(
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(ParadimeWarnings)
+include(ParadimeStaticAllocation)
 
 option(PARADIME_BUILD_TESTS "Build host unit tests" OFF)
 
