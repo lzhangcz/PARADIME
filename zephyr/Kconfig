@@ -1,0 +1,14 @@
+# paradime's Kconfig options for Zephyr applications. Kconfig is Zephyr's
+# configuration language (taken from the Linux kernel): each "config"
+# declares a CONFIG_<NAME> symbol that an application sets in its prj.conf.
+# The FreeRTOS counterpart is a #define in FreeRTOSConfig.h.
+#
+# https://docs.zephyrproject.org/latest/build/kconfig/index.html
+
+config PARADIME
+	bool "paradime library"
+	help
+	  Build the paradime core library together with its Zephyr port:
+	  paradime mutexes backed by k_mutex, the paradime critical section
+	  backed by irq_lock/irq_unlock, a millisecond tick backed by
+	  k_uptime_get_32, and an assert handler that calls k_panic.

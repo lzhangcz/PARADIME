@@ -13,6 +13,14 @@ extern "C" {
 /*
  * Mutual-exclusion interface. Bare-metal single-context builds use the void
  * implementation below; an operating-system port provides a real one.
+ *
+ * Contract, the same for every port:
+ *   - A paradime mutex is not recursive: the holder must not lock it again
+ *     before unlocking it. (Some ports' underlying mutexes allow it and
+ *     some deadlock, so code that relies on either is not portable.)
+ *   - Only the holder may unlock it. Unlocking a mutex that nobody holds
+ *     returns an error on every port; unlocking one that another task
+ *     holds is a contract violation that a port may assert on.
  */
 typedef struct {
     paradime_error_t (*lock)(void *context);

@@ -7,6 +7,17 @@ project(
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(ParadimeWarnings)
+include(ParadimeStaticAllocation)
+
+# The C standard every paradime target is built with: C17, the 2017
+# revision of C11 that fixes defects without adding language features. The
+# TI C2000 compiler has no C17 mode (its newest is --c11), so it builds as
+# C11; code written for one compiles unchanged as the other.
+if(CMAKE_C_COMPILER_ID STREQUAL "TI")
+    set(PARADIME_C_STANDARD 11)
+else()
+    set(PARADIME_C_STANDARD 17)
+endif()
 
 option(PARADIME_BUILD_TESTS "Build host unit tests" OFF)
 
@@ -30,8 +41,10 @@ if(PARADIME_BUILD_EXAMPLES)
         # sibling directories.
         enable_language(ASM)
         add_subdirectory(ports/stm32g4)
+        add_subdirectory(ports/freertos)
         add_subdirectory(examples/b_g474e_dpow1/blinky)
         add_subdirectory(examples/b_g474e_dpow1/uart_echo)
+        add_subdirectory(examples/b_g474e_dpow1/freertos_template)
         # The device side of the hardware-in-the-loop tests, not an example,
         # but it needs the port above, so it builds alongside the examples.
         add_subdirectory(tests/hardware/firmware/test_shell)

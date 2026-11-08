@@ -7,7 +7,7 @@ target_compile_definitions(paradime_port_posix PRIVATE _POSIX_C_SOURCE=200809L)
 
 set_target_properties(
     paradime_port_posix
-    PROPERTIES C_STANDARD 99
+    PROPERTIES C_STANDARD ${PARADIME_C_STANDARD}
                C_STANDARD_REQUIRED ON
                C_EXTENSIONS OFF)
 

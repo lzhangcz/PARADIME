@@ -1,0 +1,18 @@
+# Makes this repository a Zephyr module: an external code base that
+# Zephyr's build system can pull into an application.
+#
+# A Zephyr application finds modules in two ways: every project in the west
+# workspace that has a zephyr/module.yml, and any folder listed in the
+# application's ZEPHYR_EXTRA_MODULES. The Zephyr template uses the second
+# (see examples/b_g474e_dpow1/zephyr_template/CMakeLists.txt), so it works
+# no matter where the west workspace is.
+#
+# https://docs.zephyrproject.org/latest/develop/modules.html
+name: paradime
+build:
+  # Folder (relative to the repository root) holding the CMakeLists.txt that
+  # adds paradime to a Zephyr build...
+  cmake: zephyr
+  # ...and the Kconfig file that declares paradime's configuration option,
+  # CONFIG_PARADIME, so an application can turn it on in prj.conf.
+  kconfig: zephyr/Kconfig

@@ -27,9 +27,11 @@ review otherwise.
   comment marks them, and application code never touches them.
 - Constructors are `paradime_error_t paradime_x_init(paradime_x_t *me, ...)`.
   The receiver parameter is always named `me` and always comes first.
-- No heap, ever, in `core/`. Variable-size storage (buffers, queues) is a
-  caller-provided backing array passed to `_init`.
-- House style for configuration: C99 designated initializers, usually as a
+- No heap, ever, in any embedded code: core, ports, examples and firmware
+  (see [CONSTITUTION.md](../CONSTITUTION.md) rule 1). Variable-size storage
+  (buffers, queues) is a caller-provided backing array passed to `_init`.
+  Every firmware build fails if an allocator ends up in the image.
+- House style for configuration: C designated initializers, usually as a
   compound literal:
 
       paradime_ring_buffer_t buffer;

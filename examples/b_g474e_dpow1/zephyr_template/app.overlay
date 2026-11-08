@@ -1,0 +1,67 @@
+/*
+ * Device tree overlay for the Zephyr template.
+ *
+ * The device tree describes the hardware: which peripherals exist, their
+ * addresses, pins and clocks, and how they are wired on the board. Zephyr
+ * builds it from layers, each able to add or change what the previous one
+ * said:
+ *   1. The SoC: zephyr/dts/arm/st/g4/stm32g474Xe.dtsi (and the files it
+ *      includes) lists every peripheral of the chip, mostly disabled.
+ *   2. The board: zephyr/boards/st/b_g474e_dpow1/b_g474e_dpow1.dts enables
+ *      what the board uses, names the LEDs, assigns pins and clocks.
+ *   3. This file: app.overlay in the application folder is picked up
+ *      automatically and applied last.
+ * (Paths are relative to the west workspace, ~/zephyr-workspaces/paradime.)
+ *
+ * The merged result is build/zephyr_template/zephyr/zephyr.dts. Open it to
+ * see exactly what the build used. The C macros generated from it are in
+ * build/zephyr_template/zephyr/include/generated/zephyr/devicetree_generated.h.
+ *
+ * Guides: https://docs.zephyrproject.org/latest/build/dts/index.html and
+ * https://docs.zephyrproject.org/latest/build/dts/howtos.html
+ *
+ * Vocabulary, using the board file as the example:
+ *   - Node: a block like "led2 { ... };". The path from the root ("/")
+ *     names it: /leds/led2.
+ *   - Label: "blue_led_2:" before a node name. "&blue_led_2" refers to that
+ *     node from anywhere, as in "&usart3 { ... };" below.
+ *   - Property: "name = value;" inside a node, such as
+ *     gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>; (port A, pin 15, LED lights
+ *     when the pin is high).
+ *   - status: "okay" turns a node on, so its driver is built and
+ *     initialized; "disabled" leaves it out.
+ *   - /aliases: short, board-independent names for nodes. C code asks for
+ *     DT_ALIAS(name) (with "-" written as "_"), so the same main.c works on
+ *     any board that defines the alias.
+ *   - /chosen: picks the node playing a system role. The board says
+ *     zephyr,console = &usart3; main.c asks for DT_CHOSEN(zephyr_console).
+ *   - pinctrl-0: the pin settings applied when the device starts. The board
+ *     sets &usart3_tx_pc10 and &usart3_rx_pc11 for USART3, the pins wired
+ *     to the ST-LINK virtual COM port.
+ *   - Clocks: the board's &pll and &rcc nodes run the processor at 128 MHz
+ *     from the PLL (the FreeRTOS template stays on the 16 MHz reset clock).
+ */
+
+/ {
+	aliases {
+		/*
+		 * The real change this overlay makes: a new alias for the blue
+		 * LED LD2 (node label blue_led_2 in the board file, on PA15).
+		 * main.c uses DT_ALIAS(heartbeat_led), and the board defines no
+		 * such alias, so without this overlay the build fails with an
+		 * error mentioning heartbeat_led. Point it at &orange_led_3
+		 * instead and the orange LED blinks, with no C change.
+		 */
+		heartbeat-led = &blue_led_2;
+	};
+};
+
+/*
+ * Change a property of an existing node: "&label { ... };" reopens the node
+ * and overrides what is written here. 115200 is what the board file already
+ * sets, so this line changes nothing; edit the number (and your terminal)
+ * to see the console baud rate follow the device tree.
+ */
+&usart3 {
+	current-speed = <115200>;
+};

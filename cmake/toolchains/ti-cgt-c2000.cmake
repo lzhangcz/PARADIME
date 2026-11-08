@@ -51,14 +51,16 @@ list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES TI_CGT_C2000_ROOT)
 set(CMAKE_C_COMPILER "${TI_CGT_C2000_ROOT}/bin/cl2000")
 set(CMAKE_AR "${TI_CGT_C2000_ROOT}/bin/ar2000")
 
-# -v28 selects the C28x instruction set. --c99 is stated explicitly here as
-# well as through core/CMakeLists.txt's C_STANDARD 99 / C_STANDARD_REQUIRED
-# ON (which is what actually turns a missing C99 dialect into a hard
-# configure error). The flag is consequently redundant for this target and
+# -v28 selects the C28x instruction set. --c11 is the newest standard this
+# compiler offers (it has no C17 mode), so the top-level CMakeLists.txt sets
+# PARADIME_C_STANDARD to 11 for it while every other toolchain builds C17.
+# --c11 is stated explicitly here as well as through the targets'
+# C_STANDARD / C_STANDARD_REQUIRED ON (which is what actually turns a
+# missing dialect into a hard configure error). The flag is consequently redundant for this target and
 # is passed twice on the command line, which is harmless; it is kept so this
-# toolchain file compiles C99 correctly even for a target that does not set
+# toolchain file compiles C11 correctly even for a target that does not set
 # C_STANDARD.
-set(CMAKE_C_FLAGS_INIT "-v28 --c99")
+set(CMAKE_C_FLAGS_INIT "-v28 --c11")
 
 # The compiler does not put its own headers on the include path by default,
 # so limits.h and stdint.h would not be found without this.

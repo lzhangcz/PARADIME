@@ -1,0 +1,41 @@
+# West manifest: the exact Zephyr release (and the modules it needs) that
+# the Zephyr template builds against.
+#
+# west is Zephyr's tool for fetching sources and building. A west
+# "workspace" is a folder holding a manifest repository (this file), the
+# Zephyr tree and its modules, side by side. west reads this file to know
+# what to clone and at which revision; "west update" makes the workspace
+# match it. See docs/toolchain.md for how the workspace is set up for this
+# repository, and https://docs.zephyrproject.org/latest/develop/west/manifest.html
+# for the full file format.
+#
+# Pinned on 2026-11-07 to v4.4.2, the latest patch release of the 4.4 series
+# at that date. Release notes:
+# https://docs.zephyrproject.org/latest/releases/release-notes-4.4.html
+manifest:
+  # Not set: "self: path:". The manifest folder can have any name, because
+  # the local workspace and CI place this file in different folders.
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      # A release tag, never a branch, so every checkout gets the same code.
+      revision: v4.4.2
+      # Zephyr's own west.yml lists every module it supports (dozens of
+      # vendor HALs, crypto libraries, and so on). Importing it with a
+      # name-allowlist pulls in only the named ones, at the revisions that
+      # Zephyr release was tested with:
+      #   - hal_stm32: ST's register definitions and low-level drivers that
+      #     Zephyr's STM32 drivers are built on.
+      #   - cmsis, cmsis_6: Arm's Cortex-M core headers (CMSIS). Zephyr 4.4
+      #     lists both the older and the version 6 module.
+      # https://docs.zephyrproject.org/latest/develop/west/manifest.html#manifest-imports
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_stm32
