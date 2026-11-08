@@ -33,7 +33,7 @@ typedef uint_least8_t paradime_octet_t;
 
 /*
  * Compile-time assertion. The name becomes the diagnostic message, so a
- * failure reads "static assertion failed: <name>". C11 spells it
+ * failure reads "static assertion failed: <name>". C (since C11) spells it
  * _Static_assert; the host tests include this header from C++, where the
  * keyword is static_assert.
  */

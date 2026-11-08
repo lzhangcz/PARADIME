@@ -3,7 +3,7 @@
 **P**ortable **A**rchitecture for **R**eal-time **A**pplications, **D**rivers,
 **I**nterfaces, and **M**odular **E**mbedded-systems
 
-A portable, object-oriented embedded C framework: strict C11, no heap, no
+A portable, object-oriented embedded C framework: strict C17 (C11 on the TI C2000), no heap, no
 invented acronyms, tested on the host with GoogleTest and on real hardware
 with pytest. Designed to run unchanged on ARM Cortex-M, Cortex-R, and TI
 C2000 (where `char` is 16 bits — the ultimate portability test).

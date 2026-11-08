@@ -14,7 +14,7 @@ extern "C" {
  *
  * PARADIME claims to run unchanged on a machine where CHAR_BIT is 16 (TI
  * C2000). Every property these assertions check is already guaranteed by
- * conforming ISO C11 for any target that has the types involved, so none of
+ * conforming ISO C17 for any target that has the types involved, so none of
  * them can fail on a conforming compiler; they are not a target-conformance
  * check. What they do guard is the typedef choice in types.h: change
  * paradime_octet_t to a signed type, or to something wider than one octet,
@@ -36,7 +36,7 @@ extern "C" {
  * overhead byte stuffing encoder and both checksums shift and mask them; a
  * signed paradime_octet_t would change the results of those operations.
  *
- * There is deliberately no assertion on CHAR_BIT itself: ISO C11 5.2.4.2.1
+ * There is deliberately no assertion on CHAR_BIT itself: ISO C17 5.2.4.2.1
  * already guarantees CHAR_BIT >= 8 for every conforming implementation, so
  * such an assertion could never fail on a conforming target, and unlike the
  * assertions below there is no typedef in this codebase whose accidental
@@ -60,7 +60,7 @@ PARADIME_STATIC_ASSERT((paradime_octet_t)0xFF == 0xFF, octet_round_trips_maximum
 
 /*
  * UINT16_MAX and UINT32_MAX are only defined when uint16_t and uint32_t
- * exist. Those exact-width types are optional in C11 (7.20.1.1) and are absent on a
+ * exist. Those exact-width types are optional in C17 (7.20.1.1) and are absent on a
  * target whose CHAR_BIT does not divide 16 and 32 evenly (for example
  * CHAR_BIT 9 or 24). Check for them explicitly so a target that lacks them
  * fails here with a portability message instead of on an undeclared

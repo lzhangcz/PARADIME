@@ -3,7 +3,7 @@
 #
 # zephyr_library_named() creates a static library that Zephyr links into
 # the final image, compiled with the application's compiler, flags and
-# C standard (CONFIG_STD_C11). zephyr_include_directories() makes the
+# C standard (CONFIG_STD_C17). zephyr_include_directories() makes the
 # headers visible to the application and to every other Zephyr library.
 #
 # Core's default assert and critical section are left out

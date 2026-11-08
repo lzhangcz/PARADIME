@@ -7,7 +7,7 @@ target_include_directories(paradime_core PUBLIC include)
 
 set_target_properties(
     paradime_core
-    PROPERTIES C_STANDARD 11
+    PROPERTIES C_STANDARD ${PARADIME_C_STANDARD}
                C_STANDARD_REQUIRED ON
                C_EXTENSIONS OFF)
 

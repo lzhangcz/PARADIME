@@ -9,6 +9,16 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(ParadimeWarnings)
 include(ParadimeStaticAllocation)
 
+# The C standard every paradime target is built with: C17, the 2017
+# revision of C11 that fixes defects without adding language features. The
+# TI C2000 compiler has no C17 mode (its newest is --c11), so it builds as
+# C11; code written for one compiles unchanged as the other.
+if(CMAKE_C_COMPILER_ID STREQUAL "TI")
+    set(PARADIME_C_STANDARD 11)
+else()
+    set(PARADIME_C_STANDARD 17)
+endif()
+
 option(PARADIME_BUILD_TESTS "Build host unit tests" OFF)
 
 add_subdirectory(core)

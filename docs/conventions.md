@@ -31,7 +31,7 @@ review otherwise.
   (see [CONSTITUTION.md](../CONSTITUTION.md) rule 1). Variable-size storage
   (buffers, queues) is a caller-provided backing array passed to `_init`.
   Every firmware build fails if an allocator ends up in the image.
-- House style for configuration: C11 designated initializers, usually as a
+- House style for configuration: C designated initializers, usually as a
   compound literal:
 
       paradime_ring_buffer_t buffer;

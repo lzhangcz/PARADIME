@@ -29,7 +29,7 @@ before it merges.
 what portable code depends on: `paradime_octet_t` is unsigned, one octet
 occupies exactly one addressable unit, an octet round-trips the value 0xFF,
 and the checksum types are exactly 16 and 32 bits wide. Every one of these
-properties is already guaranteed by conforming ISO C11 for any target that
+properties is already guaranteed by conforming ISO C17 for any target that
 has the types involved, so none of them can actually fail on a conforming
 compiler — they are not a target-conformance check. What they do guard is
 the `paradime_octet_t` typedef in `types.h`: if a future edit silently
@@ -39,7 +39,7 @@ byte-stuffing output. `core/src/portability.c` exists solely to make every
 toolchain compile these assertions, so that regression guard runs on the
 host, on arm-none-eabi, and on the C2000 alike.
 
-There is deliberately no assertion that a byte is at least 8 bits — ISO C11
+There is deliberately no assertion that a byte is at least 8 bits — ISO C17
 §5.2.4.2.1 already guarantees `CHAR_BIT >= 8` for every conforming
 implementation, and unlike the assertions above there is no typedef here
 whose accidental change it would catch either. It would guard nothing.

@@ -59,7 +59,7 @@ function(paradime_add_freertos_firmware target)
     target_link_libraries(${target}_freertos_kernel PUBLIC paradime::core)
     set_target_properties(
         ${target}_freertos_kernel
-        PROPERTIES C_STANDARD 11
+        PROPERTIES C_STANDARD ${PARADIME_C_STANDARD}
                    C_STANDARD_REQUIRED ON
                    C_EXTENSIONS ON)
 

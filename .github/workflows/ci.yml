@@ -61,7 +61,7 @@ jobs:
           cmake --build --preset static-analysis
       - name: Run cppcheck
         run: >
-          cppcheck --std=c11 --enable=warning,performance,portability
+          cppcheck --std=c17 --enable=warning,performance,portability
           --error-exitcode=1 --inline-suppr -I core/include core/src
       - name: Ban the fixed-width 8-bit type in core
         run: |
