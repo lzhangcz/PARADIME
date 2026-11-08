@@ -1,4 +1,6 @@
-add_library(paradime_core STATIC src/assert.c src/portability.c src/os/critical_section.c src/os/mutex_void.c src/monitoring/check_timing.c src/monitoring/max_check.c src/monitoring/min_check.c src/monitoring/band_check.c src/monitoring/check_group.c src/state_machine/state_machine.c src/utility/crc.c src/utility/list.c src/utility/ring_buffer.c src/utility/timer.c src/utility/scheduler.c src/communication/cobs.c src/communication/frame.c)
+include(${CMAKE_CURRENT_SOURCE_DIR}/sources.cmake)
+
+add_library(paradime_core STATIC ${PARADIME_CORE_SOURCES} ${PARADIME_CORE_DEFAULT_SEAM_SOURCES})
 add_library(paradime::core ALIAS paradime_core)
 
 target_include_directories(paradime_core PUBLIC include)

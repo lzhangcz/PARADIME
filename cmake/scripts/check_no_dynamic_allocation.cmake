@@ -10,13 +10,24 @@
 #
 # Usage:
 #   cmake -DNM=<path to nm> -DELF=<path to image> -P check_no_dynamic_allocation.cmake
+#   cmake -DCACHE_FILE=<CMakeCache.txt> -DELF=<path to image> -P check_no_dynamic_allocation.cmake
+#
+# The second form reads the nm path (CMAKE_NM) from a build's CMake cache,
+# for builds that must register this check before the toolchain is known
+# (the Zephyr template does).
 #
 # It runs as a post-build step of every paradime firmware target (see
 # cmake/ParadimeStaticAllocation.cmake) and can also be run standalone,
 # for example on a Zephyr image.
 
-if(NOT DEFINED NM OR NOT DEFINED ELF)
-    message(FATAL_ERROR "check_no_dynamic_allocation: pass -DNM=<nm> and -DELF=<image>")
+if(NOT DEFINED NM AND DEFINED CACHE_FILE)
+    file(STRINGS "${CACHE_FILE}" nm_entry REGEX "^CMAKE_NM:[A-Z]+=")
+    string(REGEX REPLACE "^CMAKE_NM:[A-Z]+=" "" NM "${nm_entry}")
+endif()
+if(NOT NM OR NOT DEFINED ELF)
+    message(
+        FATAL_ERROR
+            "check_no_dynamic_allocation: pass -DELF=<image> and either -DNM=<nm> or -DCACHE_FILE=<CMakeCache.txt>")
 endif()
 
 set(paradime_allocation_symbols
