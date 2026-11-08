@@ -134,19 +134,26 @@ jobs:
 
   zephyr:
     runs-on: ubuntu-latest
-    # Zephyr's official CI image: west, the Python packages and the Zephyr
-    # SDK preinstalled. The tag is paired with the Zephyr release pinned in
-    # west.yml: v0.29.4 bundles Zephyr SDK 1.0.1, the version that
-    # zephyr/SDK_VERSION names for v4.4.2. Bump both together; the bundled
-    # SDK version of each tag is the ZSDK_VERSION line in Dockerfile.ci at
-    # https://github.com/zephyrproject-rtos/docker-image.
-    container: ghcr.io/zephyrproject-rtos/ci:v0.29.4
+    # Plain runner, set up the same way docs/toolchain.md sets up a machine:
+    # a Python environment with west, the workspace pinned by west.yml, and
+    # the Zephyr SDK with only the Arm toolchain. Zephyr's ready-made CI
+    # container image is not used: it bundles toolchains for every
+    # architecture and is bigger than a runner's free disk space.
+    env:
+      ZEPHYR_SDK_VERSION: 1.0.1
     steps:
       # Checked out into a subfolder, so the runner's workspace folder
       # becomes the west workspace (zephyr/ and modules/ land next to it).
       - uses: actions/checkout@v7
         with:
           path: paradime
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build device-tree-compiler gperf
+      - name: Create the Python environment with west
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install west
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
       - name: Cache the Zephyr sources
         uses: actions/cache@v6
         with:
@@ -158,6 +165,26 @@ jobs:
         run: west init -l paradime
       - name: Fetch Zephyr and its modules
         run: west update --narrow -o=--depth=1
+      - name: Install the Python packages Zephyr needs
+        run: west packages pip --install
+      - name: Cache the Zephyr SDK
+        id: cache-zephyr-sdk
+        uses: actions/cache@v6
+        with:
+          path: ~/zephyr-sdk-${{ env.ZEPHYR_SDK_VERSION }}
+          key: zephyr-sdk-${{ env.ZEPHYR_SDK_VERSION }}-arm-linux-x64
+      # west sdk install looks up the release on the GitHub API; the
+      # workflow's own read-only token avoids the anonymous rate limit that
+      # shared runners hit.
+      - name: Install the Zephyr SDK (Arm toolchain only)
+        if: steps.cache-zephyr-sdk.outputs.cache-hit != 'true'
+        run: >
+          west sdk install --version "$ZEPHYR_SDK_VERSION"
+          --gnu-toolchains arm-zephyr-eabi
+          --personal-access-token "${{ github.token }}"
+      - name: Register the cached Zephyr SDK
+        if: steps.cache-zephyr-sdk.outputs.cache-hit == 'true'
+        run: ~/zephyr-sdk-${ZEPHYR_SDK_VERSION}/setup.sh -c
       # The build fails on its own if an allocator reaches zephyr.elf
       # (the template registers the check as a post-build step).
       - name: Build the Zephyr template
