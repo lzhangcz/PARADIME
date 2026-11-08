@@ -66,6 +66,74 @@ To cross-compile for the B-G474E-DPOW1 Discovery kit, install the Arm GNU toolch
   (`ports/freertos/CMakeLists.txt`), so the first configure needs network
   access. The sources land in `build/stm32g4/_deps/freertos_kernel-src`.
 
+## Zephyr (for the Zephyr template)
+
+The Zephyr template (`examples/b_g474e_dpow1/zephyr_template`) is built
+with Zephyr's own tools, not with this repository's CMake presets. It needs:
+
+- **west** — Zephyr's tool for fetching sources and building.
+- **Zephyr 4.4.2** with the `cmsis`, `cmsis_6` and `hal_stm32` modules —
+  pinned in `west.yml` at the repository root.
+- **Zephyr SDK 1.0.1** (the version named in `zephyr/SDK_VERSION` of that
+  release), with only the Arm toolchain (`arm-zephyr-eabi`).
+- **Python 3.10 or newer** for west and Zephyr's build scripts. Use 3.14 on
+  macOS: some of the Python packages Zephyr 4.4 needs may not support 3.15
+  yet.
+- CMake, Ninja and the device tree compiler (`brew install cmake ninja dtc`).
+
+### Why the workspace is not next to the repository
+
+west keeps its downloads (`.west/`, `zephyr/`, `modules/`) in a *workspace*
+folder: by default the folder *above* the manifest repository. For this
+checkout that is `~/Documents/Workspace`, which holds unrelated projects, so
+the workspace lives in a dedicated folder instead and only borrows this
+repository's `west.yml` through a symbolic link. Updating the pinned
+version in `west.yml` therefore updates the workspace on the next
+`west update`.
+
+    ~/zephyr-workspaces/paradime/
+      manifest/west.yml -> <this repository>/west.yml
+      .venv/            Python environment for west and Zephyr's scripts
+      .west/ zephyr/ modules/                (created by west)
+
+### One-time setup (macOS)
+
+This takes about 3 GB of disk: about 1.7 GB for the workspace (Zephyr
+plus the three modules) and 1.4 GB for the SDK in `~/zephyr-sdk-1.0.1`.
+Replace `<repo>` with the path of this checkout.
+
+    brew install cmake ninja dtc python@3.14
+    mkdir -p ~/zephyr-workspaces/paradime/manifest
+    ln -s <repo>/west.yml ~/zephyr-workspaces/paradime/manifest/west.yml
+    cd ~/zephyr-workspaces/paradime
+    python3.14 -m venv .venv
+    source .venv/bin/activate
+    pip install west
+    west init -l manifest
+    west update --narrow -o=--depth=1
+    west packages pip --install
+    west sdk install --version 1.0.1 --gnu-toolchains arm-zephyr-eabi
+
+`west update --narrow -o=--depth=1` fetches only the pinned revisions, with
+no history, which keeps the download small. `west packages pip --install`
+installs the Python packages the pinned Zephyr release lists.
+`west sdk install` puts the SDK under your home folder and registers it so
+Zephyr's build finds it.
+
+### Building and flashing
+
+Activate the environment, then build from inside the workspace (west
+finds the Zephyr tree from the current folder). The build output goes to
+this repository's git-ignored `build/` folder:
+
+    cd ~/zephyr-workspaces/paradime && source .venv/bin/activate
+    west build -b b_g474e_dpow1 -d <repo>/build/zephyr_template \
+        <repo>/examples/b_g474e_dpow1/zephyr_template
+
+Add `-p always` for a clean rebuild. To flash, copy
+`<repo>/build/zephyr_template/zephyr/zephyr.bin` onto the board's
+`DIS_G474RE` USB drive, the same way as the other firmware images.
+
 ## Cross toolchains (needed for later milestones)
 
 These are not needed for host development or STM32G4 cross-compilation, but
