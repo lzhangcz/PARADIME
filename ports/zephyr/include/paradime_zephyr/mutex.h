@@ -15,8 +15,11 @@ extern "C" {
  * caller owns this object, usually as a static variable, so nothing is
  * allocated (CONSTITUTION.md rule 1).
  *
- * Like FreeRTOS mutexes, Zephyr mutexes are recursive for the owning
- * thread and use priority inheritance.
+ * Zephyr mutexes use priority inheritance, like FreeRTOS mutexes. Unlike
+ * the mutex the FreeRTOS port uses, a k_mutex is recursive: the holder may
+ * lock it again (and must unlock it as many times). paradime's contract
+ * (paradime/os/mutex.h) forbids relying on that, so code behaves the same
+ * on both ports.
  * https://docs.zephyrproject.org/latest/kernel/services/synchronization/mutexes.html
  */
 typedef struct {
@@ -25,8 +28,9 @@ typedef struct {
 
 /*
  * Initialize the kernel mutex inside *me and bind *mutex to it. Locking
- * waits forever; unlocking a mutex the calling thread does not hold
- * reports PARADIME_ERROR_STATE.
+ * waits forever. Unlocking a mutex the calling thread does not hold
+ * (whether it is free or held by another thread) reports
+ * PARADIME_ERROR_STATE.
  */
 paradime_error_t paradime_zephyr_mutex_init(paradime_zephyr_mutex_t *me, paradime_mutex_t *mutex);
 

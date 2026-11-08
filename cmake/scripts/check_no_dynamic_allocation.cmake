@@ -6,7 +6,10 @@
 # defined (the allocator was linked in) or undefined (something still
 # calls it). The list covers the C library (newlib's reentrant _r forms
 # included), the system call that grows the C library heap, the FreeRTOS
-# heap and the Zephyr kernel heap.
+# heap, and Zephyr's heaps: k_malloc's pool, k_heap objects, and the
+# sys_heap allocator underneath both, which is also what Zephyr's C library
+# malloc arena is built on. Checking sys_heap_init catches a heap that is
+# set up at boot even when nothing in the image calls malloc yet.
 #
 # Usage:
 #   cmake -DNM=<path to nm> -DELF=<path to image> -P check_no_dynamic_allocation.cmake
@@ -41,12 +44,24 @@ set(paradime_allocation_symbols
     _realloc_r
     _sbrk
     _sbrk_r
+    aligned_alloc
+    memalign
+    _memalign_r
+    posix_memalign
+    reallocarray
     pvPortMalloc
+    pvPortCalloc
     vPortFree
     k_malloc
     k_free
     k_calloc
-    k_aligned_alloc)
+    k_aligned_alloc
+    k_heap_init
+    k_heap_alloc
+    k_heap_aligned_alloc
+    sys_heap_init
+    sys_heap_alloc
+    sys_heap_aligned_alloc)
 
 execute_process(
     COMMAND "${NM}" "${ELF}"

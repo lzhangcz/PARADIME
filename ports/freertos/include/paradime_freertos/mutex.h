@@ -28,8 +28,15 @@ typedef struct {
 
 /*
  * Create the semaphore inside *me and bind *mutex to it. Locking waits
- * forever; unlocking a mutex the calling task does not hold reports
- * PARADIME_ERROR_STATE.
+ * forever.
+ *
+ * The underlying FreeRTOS mutex is not recursive (that would be
+ * xSemaphoreCreateRecursiveMutexStatic): a task that locks it twice waits
+ * on itself forever. Unlocking a mutex that nobody holds reports
+ * PARADIME_ERROR_STATE. Unlocking one that another task holds trips the
+ * kernel's own configASSERT (in xTaskPriorityDisinherit); with asserts
+ * turned off it would wrongly release the other task's lock. Both cases
+ * break paradime's mutex contract (paradime/os/mutex.h).
  */
 paradime_error_t paradime_freertos_mutex_init(paradime_freertos_mutex_t *me,
                                               paradime_mutex_t *mutex);
